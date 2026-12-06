@@ -1,0 +1,46 @@
+{
+  "product": "Tommy's Fleet Washing",
+  "evidenceType": "crud",
+  "storageKey": "tommys-fleet-services",
+  "operations": [
+    {
+      "operation": "create",
+      "trigger": "New Service",
+      "recordFields": ["customer", "vehicle", "service", "date", "status"],
+      "result": "A record is appended and rendered in the schedule."
+    },
+    {
+      "operation": "read",
+      "trigger": "Page load",
+      "result": "Saved records are loaded from localStorage or the seed set is used."
+    },
+    {
+      "operation": "update",
+      "trigger": "Edit",
+      "recordFields": ["customer", "vehicle", "service", "date", "status"],
+      "result": "The matching record is replaced and re-rendered."
+    },
+    {
+      "operation": "delete",
+      "trigger": "Delete",
+      "result": "The user is prompted for confirmation before removal."
+    }
+  ],
+  "persistence": "browser-local-storage",
+  "verification": {
+    "tool": "Playwright Chromium",
+    "verifiedAt": "2026-12-06T01:36:42Z",
+    "viewports": ["desktop 1280x800", "mobile 390x844"],
+    "results": {
+      "createAndRenderAllFields": "passed",
+      "reloadPersistence": "passed",
+      "edit": "passed",
+      "cancelEditPreservesRecord": "passed",
+      "cancelDeletePreservesRecord": "passed",
+      "confirmDeleteRemovesRecord": "passed",
+      "primaryKeyPreservedOnEdit": "passed",
+      "seedAndGeneratedIdsAreUuids": "passed"
+    },
+    "consoleErrors": []
+  }
+}

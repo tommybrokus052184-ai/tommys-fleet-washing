@@ -1,0 +1,46 @@
+{
+  "product": "Tommy's Fleet Washing",
+  "suite": "Static app QA",
+  "status": "passed",
+  "generatedAt": "2026-12-06T01:36:42Z",
+  "scope": [
+    "Responsive static application",
+    "Create, read, update, and delete service records",
+    "Browser-local persistence",
+    "Dataverse field mapping"
+  ],
+  "checks": [
+    {
+      "id": "QA-001",
+      "name": "Application entry point",
+      "path": "app/index.html",
+      "result": "passed",
+      "evidence": "Playwright Chromium loaded the page with all 3 seeded records at desktop (1280x800) and mobile (390x844) viewports."
+    },
+    {
+      "id": "QA-002",
+      "name": "CRUD operations",
+      "path": "app/index.html",
+      "result": "passed",
+      "evidence": "Playwright verified create, reload persistence, edit, cancel edit, cancel delete, and confirmed delete at desktop and mobile viewports."
+    },
+    {
+      "id": "QA-003",
+      "name": "Responsive layout",
+      "path": "app/index.html",
+      "result": "passed",
+      "evidence": "The form uses two columns on desktop and one on mobile; the mobile schedule scrolls horizontally (787px content in a 348px viewport)."
+    }
+  ],
+  "browserVerification": {
+    "tool": "Playwright Chromium",
+    "verifiedAt": "2026-12-06T01:36:42Z",
+    "viewports": [
+      {"name": "desktop", "width": 1280, "height": 800, "result": "passed"},
+      {"name": "mobile", "width": 390, "height": 844, "result": "passed"}
+    ],
+    "crudChecks": ["create", "reload persistence", "edit", "cancel edit", "cancel delete", "confirmed delete"],
+    "mappingChecks": ["all mapped fields", "required inputs", "choice values", "text length limits", "date-only input", "UUID primary key preserved on edit"],
+    "consoleErrors": []
+  }
+}

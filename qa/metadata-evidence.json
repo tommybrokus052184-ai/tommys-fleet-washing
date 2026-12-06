@@ -1,0 +1,30 @@
+{
+  "product": "Tommy's Fleet Washing",
+  "evidenceType": "metadata",
+  "status": "validated",
+  "verifiedAt": "2026-12-06T01:36:42Z",
+  "mappingFile": "config/dataverse-mapping.json",
+  "entity": {
+    "logicalName": "tfw_service",
+    "displayName": "Fleet Service",
+    "primaryKey": "tfw_serviceid",
+    "applicationPrimaryKey": "id"
+  },
+  "fields": [
+    {"name": "id", "logicalName": "tfw_serviceid", "type": "Uniqueidentifier", "required": true},
+    {"name": "customer", "logicalName": "tfw_customer", "type": "Text", "required": true},
+    {"name": "vehicle", "logicalName": "tfw_vehicle", "type": "Text", "required": true},
+    {"name": "service", "logicalName": "tfw_servicetype", "type": "Choice", "required": true},
+    {"name": "date", "logicalName": "tfw_servicedate", "type": "DateOnly", "required": true},
+    {"name": "status", "logicalName": "tfw_status", "type": "Choice", "required": true}
+  ],
+  "validation": {
+    "mappingComplete": true,
+    "choiceValuesMatchUi": true,
+    "requiredFieldsMatchUi": true,
+    "textLengthLimitsMatchUi": true,
+    "dateInputMatchesDateOnly": true,
+    "idKeyMatchesPrimaryKey": true,
+    "idValuesAreUuids": true
+  }
+}

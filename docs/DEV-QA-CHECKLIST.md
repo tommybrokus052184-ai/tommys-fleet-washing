@@ -1,0 +1,46 @@
+# Development QA Checklist
+
+Use this checklist for changes to the Tommy's Fleet Washing static app.
+
+## Before review
+
+- [x] Start from a clean browser profile or clear the `tommys-fleet-services` localStorage key.
+- [x] Open `app/index.html` through a local static server.
+- [x] Confirm the page loads with the seeded schedule.
+- [x] Verify the desktop layout and at least one mobile viewport.
+- [x] Confirm browser console output contains no errors.
+
+## CRUD
+
+- [x] Create a new service and verify every field renders correctly.
+- [x] Reload the page and verify the created service persists.
+- [x] Edit a service and verify the changed fields save.
+- [x] Cancel an edit and verify the original record is unchanged.
+- [x] Delete a service only after confirming the prompt.
+- [x] Cancel deletion and verify the record remains.
+
+## Dataverse mapping
+
+- [x] Compare app fields with `config/dataverse-mapping.json`.
+- [x] Confirm choice values match the app UI.
+- [x] Confirm required app fields match the mapped required fields.
+- [x] Confirm any future migration preserves the `id` primary key.
+
+## Evidence
+
+- [x] Record general QA results in `qa/qa-evidence.json`.
+- [x] Update `qa/metadata-evidence.json` after metadata changes.
+- [x] Update `qa/crud-evidence.json` after CRUD behavior changes.
+- [x] Update `qa/golden-path-evidence.json` after the primary workflow changes.
+
+Browser verification: Playwright Chromium, 2026-12-06. Desktop viewport: 1280x800. Mobile viewport: 390x844. CRUD and persistence checks passed at both sizes; no browser console or page errors were observed.
+
+Dataverse mapping verification: app record fields, required controls, choice values, text limits, date input, and UUID primary key match `config/dataverse-mapping.json`.
+
+## Suggested local server
+
+```bash
+python3 -m http.server 4173
+```
+
+Then open `http://localhost:4173/app/index.html`.

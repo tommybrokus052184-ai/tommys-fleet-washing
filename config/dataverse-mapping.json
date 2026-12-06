@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "environment": "local",
+  "provider": "browser-local-storage",
+  "storageKey": "tommys-fleet-services",
+  "entity": "tfw_service",
+  "displayName": "Fleet Service",
+  "primaryKey": "id",
+  "fields": {
+    "id": {
+      "dataverseLogicalName": "tfw_serviceid",
+      "type": "Uniqueidentifier",
+      "required": true
+    },
+    "customer": {
+      "dataverseLogicalName": "tfw_customer",
+      "type": "Text",
+      "length": 80,
+      "required": true
+    },
+    "vehicle": {
+      "dataverseLogicalName": "tfw_vehicle",
+      "type": "Text",
+      "length": 40,
+      "required": true
+    },
+    "service": {
+      "dataverseLogicalName": "tfw_servicetype",
+      "type": "Choice",
+      "choices": ["Exterior Wash", "Full Detail", "Metal Polishing"],
+      "required": true
+    },
+    "date": {
+      "dataverseLogicalName": "tfw_servicedate",
+      "type": "DateOnly",
+      "required": true
+    },
+    "status": {
+      "dataverseLogicalName": "tfw_status",
+      "type": "Choice",
+      "choices": ["Scheduled", "In Progress", "Completed"],
+      "required": true
+    }
+  }
+}

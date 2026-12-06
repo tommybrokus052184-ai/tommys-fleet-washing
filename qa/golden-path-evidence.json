@@ -1,0 +1,45 @@
+{
+  "product": "Tommy's Fleet Washing",
+  "evidenceType": "golden-path",
+  "scenario": "Create and complete a fleet service",
+  "steps": [
+    {
+      "step": 1,
+      "action": "Open app/index.html",
+      "expected": "The service schedule displays existing records."
+    },
+    {
+      "step": 2,
+      "action": "Select New Service",
+      "expected": "The service dialog opens with required fields."
+    },
+    {
+      "step": 3,
+      "action": "Enter customer, vehicle, service, date, and status",
+      "expected": "Valid input enables Save Service."
+    },
+    {
+      "step": 4,
+      "action": "Save the service",
+      "expected": "The new record appears in the schedule and remains after reload."
+    },
+    {
+      "step": 5,
+      "action": "Edit the status to Completed",
+      "expected": "The record status badge updates and persistence is retained."
+    },
+    {
+      "step": 6,
+      "action": "Delete the record after confirmation",
+      "expected": "The record is removed from the schedule."
+    }
+  ],
+  "status": "passed",
+  "verifiedAt": "2026-12-06T01:36:42Z",
+  "verification": {
+    "tool": "Playwright Chromium",
+    "viewports": ["desktop 1280x800", "mobile 390x844"],
+    "result": "Create, reload persistence, edit status to Completed, and confirmed deletion passed at both viewport sizes.",
+    "consoleErrors": []
+  }
+}
