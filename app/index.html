@@ -3,254 +3,353 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tommy's Fleet Washing</title>
+  <meta name="description" content="Tommy's Fleet Washing provides fleet washing, vehicle detailing, and metal polishing solutions.">
+  <meta name="theme-color" content="#102a43">
+  <title>Tommy's Fleet Washing | Detailing &amp; Metal Polishing</title>
   <style>
     :root {
       color-scheme: light;
       --navy: #102a43;
       --blue: #1677a6;
       --sky: #dff3fb;
-      --cream: #f7fafc;
       --orange: #f59e0b;
       --ink: #1f2933;
       --muted: #627d98;
       --line: #d9e2ec;
-      --danger: #c53030;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
       color: var(--ink);
-      background: linear-gradient(135deg, #edf7fb 0%, #fff 55%, #eef6f9 100%);
+      background: #fff;
       min-height: 100vh;
     }
     header {
       background: var(--navy);
       color: white;
-      padding: 22px clamp(20px, 5vw, 64px);
+      padding: 16px clamp(20px, 5vw, 64px);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
     }
-    header h1 { margin: 0; font-size: clamp(20px, 3vw, 30px); }
-    header p { margin: 4px 0 0; color: #b8d8ea; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-copy h1 { margin: 0; font-size: 18px; letter-spacing: -.02em; }
+    .brand-copy p { margin: 3px 0 0; color: #b8d8ea; font-size: 12px; }
     .header-mark {
-      width: 48px; height: 48px; border: 3px solid var(--orange);
-      border-radius: 50%; display: grid; place-items: center;
-      font-weight: 800; color: #fff; flex: 0 0 auto;
+      width: 42px; height: 42px; border: 2px solid var(--orange);
+      border-radius: 12px; display: grid; place-items: center;
+      font-weight: 900; color: #fff; flex: 0 0 auto; letter-spacing: -.08em;
     }
-    main { max-width: 1180px; margin: 34px auto; padding: 0 20px 50px; }
-    .toolbar { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 16px; }
-    .toolbar h2 { margin: 0 0 4px; }
-    .toolbar p { margin: 0; color: var(--muted); }
-    button {
-      border: 0; border-radius: 8px; padding: 11px 15px;
-      cursor: pointer; font-weight: 700; background: var(--blue); color: white;
-    }
-    button.secondary { background: white; color: var(--navy); border: 1px solid var(--line); }
-    button.danger { background: var(--danger); }
-    .card { background: white; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 10px 28px rgba(16,42,67,.07); overflow: hidden; }
-    table { width: 100%; border-collapse: collapse; }
-    th, td { text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--line); }
-    th { background: var(--cream); color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
-    tbody tr:last-child td { border-bottom: 0; }
-    tbody tr:hover { background: #fbfdff; }
-    .status { display: inline-block; padding: 5px 8px; border-radius: 999px; font-size: 12px; font-weight: 800; }
-    .status.Scheduled { background: #dbeafe; color: #1d4ed8; }
-    .status.In-Progress { background: #fef3c7; color: #92400e; }
-    .status.Completed { background: #dcfce7; color: #166534; }
-    .actions { display: flex; gap: 8px; }
-    .actions button { padding: 7px 9px; font-size: 12px; }
-    dialog { border: 0; border-radius: 12px; padding: 0; width: min(520px, calc(100% - 32px)); box-shadow: 0 20px 60px rgba(16,42,67,.28); }
-    dialog::backdrop { background: rgba(16,42,67,.48); }
-    form { padding: 22px; }
-    form h3 { margin: 0 0 18px; }
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    label { display: grid; gap: 7px; font-size: 13px; font-weight: 800; }
-    input, select {
-      width: 100%; border: 1px solid var(--line); border-radius: 8px;
-      padding: 10px 11px; font: inherit; background: white;
-    }
-    .full { grid-column: 1 / -1; }
-    .form-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
-    .empty { text-align: center; color: var(--muted); padding: 48px 16px; }
+    .site-nav { display: flex; align-items: center; gap: 28px; }
+    .site-nav a { color: #e6f4fb; text-decoration: none; font-size: 14px; font-weight: 700; }
+    .site-nav a:hover, .site-nav a:focus-visible { color: var(--orange); }
+    .site-nav .nav-cta { background: var(--orange); color: var(--navy); padding: 10px 14px; border-radius: 8px; }
+    .site-nav .nav-cta:hover, .site-nav .nav-cta:focus-visible { color: var(--navy); background: #ffc044; }
+    main { padding: 0 0 50px; }
+    .hero { overflow: hidden; color: white; background: radial-gradient(ellipse at 78% 45%, #1b5973 0%, transparent 36%), linear-gradient(115deg, #102a43 8%, #123a54 66%, #0c2a40 100%); }
+    .hero-inner { width: min(1180px, calc(100% - 40px)); min-height: 530px; margin: auto; display: grid; grid-template-columns: 1.02fr .98fr; align-items: center; gap: 24px; padding: 64px 0; }
+    .hero-copy { position: relative; z-index: 1; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: #b8d8ea; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 25px; height: 2px; background: var(--orange); }
+    .hero h2 { max-width: 620px; margin: 20px 0 16px; font-size: clamp(42px, 6vw, 72px); line-height: .99; letter-spacing: -.055em; }
+    .hero h2 span { color: #83d2e8; }
+    .hero-copy > p { max-width: 500px; margin: 0; color: #c4d9e6; font-size: 17px; line-height: 1.7; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 30px; }
+    .hero-actions a { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 18px; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 800; }
+    .hero-actions .primary { background: var(--orange); color: var(--navy); }
+    .hero-actions .primary:hover { background: #ffc044; }
+    .hero-actions .secondary-link { border: 1px solid #6c8a9e; color: white; }
+    .hero-actions .secondary-link:hover { border-color: white; }
+    .hero-note { display: flex; align-items: center; gap: 9px; margin-top: 30px; color: #b8d8ea; font-size: 12px; font-weight: 700; }
+    .hero-note::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #71d5ac; box-shadow: 0 0 0 4px rgba(113,213,172,.15); }
+    .hero-visual { position: relative; display: grid; place-items: center; min-height: 330px; }
+    .hero-orbit { position: absolute; width: min(42vw, 410px); aspect-ratio: 1; border: 1px solid rgba(184,216,234,.17); border-radius: 50%; }
+    .hero-orbit::before, .hero-orbit::after { content: ""; position: absolute; border: 1px solid rgba(184,216,234,.13); border-radius: 50%; inset: 9%; }
+    .hero-orbit::after { inset: 20%; }
+    .truck-art { position: relative; width: min(100%, 560px); filter: drop-shadow(0 26px 35px rgba(0,0,0,.24)); }
+    .hero-stamp { position: absolute; right: 2%; bottom: 6%; display: grid; place-items: center; width: 104px; height: 104px; border: 1px solid rgba(255,255,255,.25); border-radius: 50%; background: rgba(16,42,67,.7); color: white; text-align: center; font-size: 10px; font-weight: 800; line-height: 1.4; letter-spacing: .1em; text-transform: uppercase; transform: rotate(9deg); }
+    .hero-stamp strong { color: var(--orange); font-size: 19px; letter-spacing: 0; }
+    .service-section, .about-section, .contact-section { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+    .service-section { padding: 84px 0 76px; }
+    .section-heading { max-width: 650px; margin-bottom: 32px; }
+    .section-kicker { color: var(--blue); font-size: 12px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+    .section-heading h2, .about-copy h2 { margin: 10px 0 12px; color: var(--navy); font-size: clamp(30px, 4vw, 44px); line-height: 1.08; letter-spacing: -.04em; }
+    .section-heading p, .about-copy p { margin: 0; color: var(--muted); line-height: 1.7; }
+    .service-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .service-card { position: relative; min-height: 225px; padding: 24px; border: 1px solid var(--line); border-radius: 12px; background: white; transition: transform .18s ease, box-shadow .18s ease; }
+    .service-card:hover { transform: translateY(-3px); box-shadow: 0 14px 32px rgba(16,42,67,.09); }
+    .service-number { color: #8ca4b5; font-size: 12px; font-weight: 900; letter-spacing: .1em; }
+    .service-icon { display: grid; place-items: center; width: 42px; height: 42px; margin: 18px 0 16px; border-radius: 10px; background: var(--sky); color: var(--blue); font-size: 18px; font-weight: 900; }
+    .service-card h3 { margin: 0 0 8px; color: var(--navy); font-size: 19px; }
+    .service-card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
+    .about-section { display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px; align-items: center; padding: 8px 0 84px; }
+    .about-panel { position: relative; display: grid; place-items: center; min-height: 250px; overflow: hidden; border-radius: 14px; background: linear-gradient(135deg, #dff3fb, #eff7f8 58%, #f9e9c9); }
+    .about-panel::before, .about-panel::after { content: ""; position: absolute; width: 170px; height: 170px; border: 1px solid rgba(22,119,166,.18); border-radius: 50%; }
+    .about-panel::after { width: 230px; height: 230px; }
+    .about-panel strong { z-index: 1; max-width: 240px; color: var(--navy); text-align: center; font-size: 27px; line-height: 1.1; letter-spacing: -.04em; }
+    .about-copy p + p { margin-top: 12px; }
+    .contact-section { padding: 0 0 84px; }
+    .contact-card { display: grid; grid-template-columns: 1.1fr repeat(4, 1fr); overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: #f4f8fa; }
+    .contact-intro { padding: 28px; background: var(--navy); color: white; }
+    .contact-intro .section-kicker { color: #83d2e8; }
+    .contact-intro h2 { margin: 10px 0 10px; font-size: 26px; line-height: 1.1; letter-spacing: -.035em; }
+    .contact-intro p { margin: 0; color: #c4d9e6; font-size: 14px; line-height: 1.6; }
+    .contact-detail { display: flex; flex-direction: column; justify-content: center; gap: 8px; min-width: 0; padding: 22px; border-left: 1px solid var(--line); }
+    .contact-detail h3 { margin: 0; color: var(--muted); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+    .contact-detail p, .contact-detail a { margin: 0; color: var(--navy); font-size: 15px; font-weight: 800; line-height: 1.5; text-decoration: none; }
+    .contact-detail a:hover, .contact-detail a:focus-visible { color: var(--blue); text-decoration: underline; }
+    .quote-section { width: min(1180px, calc(100% - 40px)); margin: 0 auto; padding: 0 0 84px; }
+    .quote-card { display: grid; grid-template-columns: .75fr 1.25fr; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+    .quote-intro { padding: 32px; background: #eff7fa; }
+    .quote-intro h2 { margin: 10px 0 12px; color: var(--navy); font-size: 30px; line-height: 1.1; letter-spacing: -.04em; }
+    .quote-intro p { margin: 0; color: var(--muted); line-height: 1.65; }
+    .quote-intro a { display: inline-block; margin-top: 18px; color: var(--blue); font-weight: 800; text-decoration: none; }
+    .quote-intro a:hover, .quote-intro a:focus-visible { text-decoration: underline; }
+    .quote-form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 32px; }
+    .quote-form label { display: grid; gap: 7px; color: var(--navy); font-size: 12px; font-weight: 800; }
+    .quote-form input, .quote-form select, .quote-form textarea { width: 100%; border: 1px solid #bcccdc; border-radius: 8px; background: white; color: var(--ink); font: inherit; font-size: 14px; }
+    .quote-form input, .quote-form select { height: 44px; padding: 0 12px; }
+    .quote-form textarea { min-height: 112px; resize: vertical; padding: 10px 12px; }
+    .quote-form .full-width { grid-column: 1 / -1; }
+    .quote-form button { min-height: 46px; border: 0; border-radius: 8px; background: var(--orange); color: var(--navy); font: inherit; font-size: 14px; font-weight: 900; cursor: pointer; }
+    .quote-form button:hover, .quote-form button:focus-visible { background: #ffc044; }
+    .quote-status { margin: 0; min-height: 20px; color: var(--muted); font-size: 12px; }
+    footer { display: flex; justify-content: space-between; gap: 16px; padding: 22px max(20px, calc((100% - 1180px) / 2)); background: var(--navy); color: #b8d8ea; font-size: 12px; }
+    footer strong, footer a { color: white; }
+    footer a { font-weight: 700; text-decoration: none; }
+    footer a:hover, footer a:focus-visible { text-decoration: underline; }
     @media (max-width: 760px) {
-      header { align-items: flex-start; }
-      .header-mark { display: none; }
-      .toolbar { align-items: flex-start; }
-      table { display: block; overflow-x: auto; }
-      th, td { min-width: 130px; }
-      .form-grid { grid-template-columns: 1fr; }
+      header { align-items: center; }
+      .site-nav { gap: 12px; }
+      .site-nav a { font-size: 12px; }
+      .site-nav .nav-cta { padding: 9px 10px; }
+      .hero-inner { grid-template-columns: 1fr; gap: 6px; padding: 56px 0 42px; }
+      .hero h2 { max-width: 560px; }
+      .hero-visual { min-height: 220px; }
+      .hero-orbit { width: min(68vw, 320px); }
+      .truck-art { width: min(90%, 450px); }
+      .hero-stamp { right: 8%; bottom: 0; width: 82px; height: 82px; font-size: 8px; }
+      .hero-stamp strong { font-size: 16px; }
+      .service-section { padding: 60px 0; }
+      .service-cards { grid-template-columns: 1fr; }
+      .service-card { min-height: auto; }
+      .about-section { grid-template-columns: 1fr; gap: 28px; padding-bottom: 60px; }
+      .contact-section { padding-bottom: 60px; }
+      .contact-card { grid-template-columns: 1fr 1fr; }
+      .contact-intro { grid-column: 1 / -1; }
+      .contact-detail { border-left: 0; border-top: 1px solid var(--line); }
+      .contact-detail:nth-child(odd) { border-left: 1px solid var(--line); }
+      .quote-section { width: min(100% - 32px, 1180px); }
+      .quote-card { grid-template-columns: 1fr; }
+      .quote-form { padding: 24px; }
+      footer { flex-direction: column; }
+    }
+    @media (max-width: 460px) {
+      header { padding: 13px 16px; }
+      .brand { gap: 8px; }
+      .brand-copy h1 { font-size: 14px; }
+      .brand-copy p { font-size: 10px; }
+      .header-mark { width: 36px; height: 36px; border-radius: 10px; font-size: 13px; }
+      .site-nav { gap: 10px; }
+      .site-nav a { font-size: 11px; }
+      .site-nav .nav-cta { padding: 8px; }
+      .hero-inner, .service-section, .about-section { width: min(100% - 32px, 1180px); }
+      .hero h2 { font-size: 46px; }
+      .hero-copy > p { font-size: 15px; }
+      .contact-section { width: min(100% - 32px, 1180px); }
+      .contact-card { grid-template-columns: 1fr; }
+      .contact-intro { grid-column: auto; }
+      .contact-detail, .contact-detail:nth-child(odd) { border-left: 0; }
+      .contact-detail + .contact-detail { border-top: 1px solid var(--line); }
+      .quote-form { grid-template-columns: 1fr; }
+      .quote-form .full-width { grid-column: auto; }
     }
   </style>
 </head>
 <body>
   <header>
-    <div>
-      <h1>Tommy's Fleet Washing</h1>
-      <p>Fleet service operations</p>
+    <div class="brand">
+      <div class="header-mark" aria-hidden="true">TF</div>
+      <div class="brand-copy">
+        <h1>Tommy's Fleet Washing</h1>
+        <p>Detailing &amp; Metal Polishing Solutions</p>
+      </div>
     </div>
-    <div class="header-mark" aria-hidden="true">TF</div>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#services">Services</a>
+      <a class="nav-cta" href="#contact">Contact Tommy</a>
+    </nav>
   </header>
   <main>
-    <div class="toolbar">
-      <div>
-        <h2>Service Schedule</h2>
-        <p id="summary">Manage fleet washing appointments</p>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <span class="eyebrow">Fleet care, done right</span>
+          <h2 id="hero-title">A cleaner fleet.<br><span>A sharper impression.</span></h2>
+          <p>From regular fleet washing to detailed finishes and metal polishing, Tommy's helps your vehicles look ready for the road.</p>
+          <div class="hero-actions">
+            <a class="primary" href="#services">Explore our services</a>
+            <a class="secondary-link" href="tel:+15632359136">Call Tommy</a>
+          </div>
+          <div class="hero-note">Fleet washing · Detailing · Metal polishing</div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-orbit"></div>
+          <svg class="truck-art" viewBox="0 0 600 330" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M37 249h525" stroke="#7FA4B7" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+            <path d="m51 229 30-92c4-12 15-20 28-20h259v112H51Z" fill="#E9F4F7"/>
+            <path d="M359 129h-68v86h68v-86Z" fill="#B7DDE8"/>
+            <path d="m104 151 15-43h51l-9 43h-57Z" fill="#7DC5D9"/>
+            <path d="m180 108-10 43h48v-43h-38Z" fill="#7DC5D9"/>
+            <path d="m357 137 74 9c16 2 28 10 38 24l42 59H357V137Z" fill="#F6AA2D"/>
+            <path d="M430 154c12 2 21 9 29 20l22 30h-51v-50Z" fill="#FFE3A7"/>
+            <path d="M65 220h449v21H65v-21Z" fill="#AFC6D1"/>
+            <path d="M93 239a32 32 0 1 0 64 0 32 32 0 0 0-64 0Z" fill="#102A43"/>
+            <path d="M110 239a15 15 0 1 0 30 0 15 15 0 0 0-30 0Z" fill="#D9E8ED"/>
+            <path d="M416 239a32 32 0 1 0 64 0 32 32 0 0 0-64 0Z" fill="#102A43"/>
+            <path d="M433 239a15 15 0 1 0 30 0 15 15 0 0 0-30 0Z" fill="#D9E8ED"/>
+            <path d="M54 208h14" stroke="#F6AA2D" stroke-width="7" stroke-linecap="round"/>
+            <path d="M503 211h10" stroke="#FFF2CD" stroke-width="6" stroke-linecap="round"/>
+            <path d="M76 259h438" stroke="#83D2E8" stroke-width="2" stroke-dasharray="8 12" opacity=".55"/>
+            <path d="M176 170h140" stroke="#B7DDE8" stroke-width="2" opacity=".75"/>
+            <path d="M176 181h93" stroke="#B7DDE8" stroke-width="2" opacity=".55"/>
+            <path d="M390 103v-23m-12 12h24" stroke="#F6AA2D" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+            <path d="m477 109 9-16m-18 7 18 9" stroke="#83D2E8" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+          </svg>
+          <div class="hero-stamp"><strong>TFW</strong>Fleet care<br>solutions</div>
+        </div>
       </div>
-      <button id="newButton" type="button">+ New Service</button>
-    </div>
-    <section class="card" aria-label="Service schedule">
-      <table>
-        <thead>
-          <tr><th>Customer</th><th>Vehicle</th><th>Service</th><th>Date</th><th>Status</th><th>Actions</th></tr>
-        </thead>
-        <tbody id="serviceRows"></tbody>
-      </table>
+    </section>
+    <section class="service-section" id="services" aria-labelledby="services-title">
+      <div class="section-heading">
+        <span class="section-kicker">What we do</span>
+        <h2 id="services-title">The right finish for every vehicle.</h2>
+        <p>Keep your fleet clean, cared for, and looking its best with services tailored to hardworking vehicles.</p>
+      </div>
+      <div class="service-cards">
+        <article class="service-card">
+          <span class="service-number">01 / CLEAN</span>
+          <div class="service-icon" aria-hidden="true">✦</div>
+          <h3>Fleet Washing</h3>
+          <p>Give trucks and trailers a clean, professional look with exterior washing built around your fleet's needs.</p>
+        </article>
+        <article class="service-card">
+          <span class="service-number">02 / DETAIL</span>
+          <div class="service-icon" aria-hidden="true">◈</div>
+          <h3>Vehicle Detailing</h3>
+          <p>Bring added attention to the details with care for vehicle interiors, exteriors, and the finish.</p>
+        </article>
+        <article class="service-card">
+          <span class="service-number">03 / RESTORE</span>
+          <div class="service-icon" aria-hidden="true">◇</div>
+          <h3>Metal Polishing</h3>
+          <p>Polish metal surfaces to refresh their shine and help your vehicles make a standout impression.</p>
+        </article>
+      </div>
+    </section>
+    <section class="about-section" aria-labelledby="about-title">
+      <div class="about-panel" aria-hidden="true"><strong>Made for fleets that keep moving.</strong></div>
+      <div class="about-copy">
+        <span class="section-kicker">More than a wash</span>
+        <h2 id="about-title">Your fleet works hard. Help it look the part.</h2>
+        <p>Tommy's Fleet Washing brings washing, detailing, and metal polishing together in one place. Choose the service that fits your vehicles and keep your fleet looking ready for what's next.</p>
+      </div>
+    </section>
+    <section class="contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="contact-card">
+        <div class="contact-intro">
+          <span class="section-kicker">Get in touch</span>
+          <h2 id="contact-title">Let's talk about your fleet.</h2>
+          <p>Call Tommy to discuss washing, detailing, or metal polishing for your vehicles.</p>
+        </div>
+        <div class="contact-detail">
+          <h3>Call Tommy</h3>
+          <a href="tel:+15632359136">563-235-9136</a>
+          <p>Tommy Brokus, Owner</p>
+        </div>
+        <div class="contact-detail">
+          <h3>Based in</h3>
+          <p>Dubuque, Iowa 52001</p>
+        </div>
+        <div class="contact-detail">
+          <h3>Service area</h3>
+          <p>Iowa · Illinois · Wisconsin</p>
+        </div>
+        <div class="contact-detail">
+          <h3>Hours</h3>
+          <p>8:00 AM–5:00 PM</p>
+        </div>
+      </div>
+    </section>
+    <section class="quote-section" id="quote" aria-labelledby="quote-title">
+      <div class="quote-card">
+        <div class="quote-intro">
+          <span class="section-kicker">Request a quote</span>
+          <h2 id="quote-title">Tell Tommy about your fleet.</h2>
+          <p>Share a few details and your email app will open with a ready-to-send quote request addressed to Tommy.</p>
+          <a href="mailto:tommybrokus052184@gmail.com">tommybrokus052184@gmail.com</a>
+        </div>
+        <form class="quote-form" id="quoteForm">
+          <label>
+            Your name
+            <input type="text" name="name" autocomplete="name" required>
+          </label>
+          <label>
+            Phone number
+            <input type="tel" name="phone" autocomplete="tel" required>
+          </label>
+          <label>
+            Email address
+            <input type="email" name="email" autocomplete="email" required>
+          </label>
+          <label>
+            Service needed
+            <select name="service" required>
+              <option value="">Choose a service</option>
+              <option>Fleet washing</option>
+              <option>Vehicle detailing</option>
+              <option>Metal polishing</option>
+              <option>Multiple services</option>
+            </select>
+          </label>
+          <label class="full-width">
+            Fleet and location details
+            <textarea name="details" placeholder="Number and type of vehicles, preferred location, and timing" required></textarea>
+          </label>
+          <button class="full-width" type="submit">Send quote request</button>
+          <p class="quote-status full-width" id="quoteStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
     </section>
   </main>
-  <dialog id="serviceDialog">
-    <form id="serviceForm">
-      <h3 id="dialogTitle">Add a service</h3>
-      <input id="serviceId" type="hidden">
-      <div class="form-grid">
-        <label class="full">Customer
-          <input id="customer" required maxlength="80" placeholder="Customer name">
-        </label>
-        <label>Vehicle
-          <input id="vehicle" required maxlength="40" placeholder="Unit or plate">
-        </label>
-        <label>Service
-          <select id="service" required>
-            <option>Exterior Wash</option>
-            <option>Full Detail</option>
-            <option>Metal Polishing</option>
-          </select>
-        </label>
-        <label>Service Date
-          <input id="date" type="date" required>
-        </label>
-        <label>Status
-          <select id="status" required>
-            <option>Scheduled</option>
-            <option>In Progress</option>
-            <option>Completed</option>
-          </select>
-        </label>
-      </div>
-      <div class="form-actions">
-        <button class="secondary" id="cancelButton" type="button">Cancel</button>
-        <button type="submit">Save Service</button>
-      </div>
-    </form>
-  </dialog>
+  <footer>
+    <strong>Tommy's Fleet Washing</strong>
+    <span>Serving Iowa, Illinois &amp; Wisconsin · <a href="mailto:tommybrokus052184@gmail.com">Email Tommy</a> · <a href="tel:+15632359136">563-235-9136</a></span>
+  </footer>
   <script>
-    const STORAGE_KEY = "tommys-fleet-services";
-    const seed = [
-      { id: "00000000-0000-4000-8000-000000000001", customer: "Northstar Logistics", vehicle: "Truck 104", service: "Exterior Wash", date: "2026-12-08", status: "Scheduled" },
-      { id: "00000000-0000-4000-8000-000000000002", customer: "Red Oak Transport", vehicle: "Trailer 22", service: "Metal Polishing", date: "2026-12-09", status: "In Progress" },
-      { id: "00000000-0000-4000-8000-000000000003", customer: "Atlas Hauling", vehicle: "Truck 317", service: "Full Detail", date: "2026-12-05", status: "Completed" }
-    ];
-    const dialog = document.querySelector("#serviceDialog");
-    const form = document.querySelector("#serviceForm");
-    const rows = document.querySelector("#serviceRows");
-    let services = loadServices();
-
-    function loadServices() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        return Array.isArray(saved) ? saved : seed;
-      } catch {
-        return seed;
-      }
-    }
-
-    function saveServices() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(services));
-      render();
-    }
-
-    function escapeHtml(value) {
-      return String(value).replace(/[&<>"']/g, char => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
-      })[char]);
-    }
-
-    function render() {
-      document.querySelector("#summary").textContent =
-        `${services.length} service${services.length === 1 ? "" : "s"} in the schedule`;
-      if (!services.length) {
-        rows.innerHTML = '<tr><td class="empty" colspan="6">No services yet. Create one to get started.</td></tr>';
-        return;
-      }
-      rows.innerHTML = services.map(item => `
-        <tr>
-          <td>${escapeHtml(item.customer)}</td>
-          <td>${escapeHtml(item.vehicle)}</td>
-          <td>${escapeHtml(item.service)}</td>
-          <td>${escapeHtml(item.date)}</td>
-          <td><span class="status ${escapeHtml(item.status.replaceAll(" ", "-"))}">${escapeHtml(item.status)}</span></td>
-          <td><div class="actions">
-            <button class="secondary" type="button" data-action="edit" data-id="${escapeHtml(item.id)}">Edit</button>
-            <button class="danger" type="button" data-action="delete" data-id="${escapeHtml(item.id)}">Delete</button>
-          </div></td>
-        </tr>`).join("");
-    }
-
-    function openCreate() {
-      form.reset();
-      document.querySelector("#serviceId").value = "";
-      document.querySelector("#dialogTitle").textContent = "Add a service";
-      document.querySelector("#date").value = new Date().toISOString().slice(0, 10);
-      dialog.showModal();
-    }
-
-    function openEdit(id) {
-      const item = services.find(service => service.id === id);
-      if (!item) return;
-      document.querySelector("#dialogTitle").textContent = "Edit service";
-      document.querySelector("#serviceId").value = item.id;
-      document.querySelector("#customer").value = item.customer;
-      document.querySelector("#vehicle").value = item.vehicle;
-      document.querySelector("#service").value = item.service;
-      document.querySelector("#date").value = item.date;
-      document.querySelector("#status").value = item.status;
-      dialog.showModal();
-    }
-
-    document.querySelector("#newButton").addEventListener("click", openCreate);
-    document.querySelector("#cancelButton").addEventListener("click", () => dialog.close());
-    rows.addEventListener("click", event => {
-      const button = event.target.closest("button[data-action]");
-      if (!button) return;
-      if (button.dataset.action === "edit") openEdit(button.dataset.id);
-      if (button.dataset.action === "delete") {
-        const item = services.find(service => service.id === button.dataset.id);
-        if (item && confirm(`Delete ${item.customer}'s service?`)) {
-          services = services.filter(service => service.id !== button.dataset.id);
-          saveServices();
-        }
-      }
-    });
-    form.addEventListener("submit", event => {
+    document.querySelector("#quoteForm").addEventListener("submit", event => {
       event.preventDefault();
-      const id = document.querySelector("#serviceId").value;
-      const item = {
-        id: id || crypto.randomUUID(),
-        customer: document.querySelector("#customer").value.trim(),
-        vehicle: document.querySelector("#vehicle").value.trim(),
-        service: document.querySelector("#service").value,
-        date: document.querySelector("#date").value,
-        status: document.querySelector("#status").value
-      };
-      if (id) services = services.map(service => service.id === id ? item : service);
-      else services.push(item);
-      saveServices();
-      dialog.close();
+      const form = event.currentTarget;
+      const data = new FormData(form);
+      const subject = `Quote request: ${data.get("service")}`;
+      const body = [
+        "Hello Tommy,",
+        "",
+        "I would like to request a quote.",
+        "",
+        `Name: ${data.get("name")}`,
+        `Phone: ${data.get("phone")}`,
+        `Email: ${data.get("email")}`,
+        `Service: ${data.get("service")}`,
+        "",
+        "Fleet and location details:",
+        data.get("details")
+      ].join("\n");
+      document.querySelector("#quoteStatus").textContent = "Opening your email app...";
+      window.location.href = `mailto:tommybrokus052184@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     });
-    render();
   </script>
 </body>
 </html>

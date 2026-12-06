@@ -2,40 +2,63 @@
   "product": "Tommy's Fleet Washing",
   "suite": "Static app QA",
   "status": "passed",
-  "generatedAt": "2026-12-06T01:44:18Z",
+  "generatedAt": "2026-12-06T04:06:14Z",
   "scope": [
     "Responsive static application",
     "Create, read, update, and delete service records",
     "Browser-local persistence",
-    "Dataverse field mapping"
+    "Dataverse field mapping",
+    "Dispatch dashboard search, filters, and service ordering",
+    "Public contact details and scheduler separation"
   ],
   "checks": [
     {
       "id": "QA-001",
       "name": "Application entry point",
-      "path": "app/index.html",
+      "path": "app/schedule.html",
       "result": "passed",
       "evidence": "Playwright Chromium loaded the page with all 3 seeded records at desktop (1280x800) and mobile (390x844) viewports."
     },
     {
       "id": "QA-002",
       "name": "CRUD operations",
-      "path": "app/index.html",
+      "path": "app/schedule.html",
       "result": "passed",
       "evidence": "Playwright verified create, reload persistence, edit, cancel edit, cancel delete, and confirmed delete at desktop and mobile viewports."
     },
     {
       "id": "QA-003",
       "name": "Responsive layout",
-      "path": "app/index.html",
+      "path": "app/schedule.html",
       "result": "passed",
       "evidence": "The form uses two columns on desktop and one on mobile; the mobile schedule scrolls horizontally (787px content in a 348px viewport)."
+    },
+    {
+      "id": "QA-004",
+      "name": "Dispatch dashboard",
+      "path": "app/schedule.html",
+      "result": "passed",
+      "evidence": "Playwright verified Today and Upcoming panels, customer and vehicle search, status and inclusive date-range filters, service ordering with Completed last, and responsive dashboard columns at desktop and mobile viewports."
+    },
+    {
+      "id": "QA-005",
+      "name": "Public website contact details",
+      "path": "app/index.html",
+      "result": "passed",
+      "evidence": "Playwright verified the tap-to-call phone number, owner name, Dubuque location, three-state service area, and business hours."
+    },
+    {
+      "id": "QA-006",
+      "name": "Separate demo schedule",
+      "path": "app/schedule.html",
+      "result": "passed",
+      "evidence": "The public page has no schedule link or sample records. The separate page is marked noindex and visibly warns that it has no password and stores data only in the current browser."
     }
   ],
   "browserVerification": {
     "tool": "Playwright Chromium via npm test",
-    "verifiedAt": "2026-12-06T01:44:18Z",
-    "localResult": "passed after npm ci",
+    "verifiedAt": "2026-12-06T04:06:14Z",
+    "localResult": "passed",
     "ciWorkflow": ".github/workflows/browser-qa.yml",
     "hostedCi": "pending push or pull request",
     "viewports": [
@@ -43,6 +66,9 @@
       {"name": "mobile", "width": 390, "height": 844, "result": "passed"}
     ],
     "crudChecks": ["create", "reload persistence", "edit", "cancel edit", "cancel delete", "confirmed delete"],
+    "dispatchChecks": ["Today and Upcoming panels", "customer search", "vehicle search", "status filter", "inclusive date range", "Today/Upcoming/past/Completed ordering", "responsive dashboard layout"],
+    "publicSiteChecks": ["tap-to-call contact", "owner and location", "service area and hours", "no schedule link or sample records"],
+    "scheduleChecks": ["unlinked page", "noindex metadata", "visible browser-local and no-password warning"],
     "mappingChecks": ["all mapped fields", "required inputs", "choice values", "text length limits", "date-only input", "UUID primary key preserved on edit"],
     "consoleErrors": []
   }

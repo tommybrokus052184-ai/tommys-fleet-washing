@@ -12,6 +12,7 @@ const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}
 async function startServer() {
   const routes = new Map([
     ["/app/index.html", ["app/index.html", "text/html; charset=utf-8"]],
+    ["/app/schedule.html", ["app/schedule.html", "text/html; charset=utf-8"]],
     ["/config/dataverse-mapping.json", ["config/dataverse-mapping.json", "application/json; charset=utf-8"]]
   ]);
   const server = http.createServer((request, response) => {
@@ -38,11 +39,42 @@ async function startServer() {
   const { port } = server.address();
   return {
     url: `http://127.0.0.1:${port}/app/index.html`,
+    scheduleUrl: `http://127.0.0.1:${port}/app/schedule.html`,
     close: () => new Promise((resolve, reject) => {
       server.close(error => error ? reject(error) : resolve());
     })
   };
 }
+
+test("public landing page displays contact details without exposing the internal scheduler", async () => {
+  const server = await startServer();
+  let browser;
+  try {
+    browser = await chromium.launch({ headless: true });
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    await page.goto(server.url);
+
+    assert.equal(await page.locator('a[href="tel:+15632359136"]').count(), 3);
+    assert.match(await page.locator("#contact").innerText(), /Tommy Brokus, Owner/);
+    assert.match(await page.locator("#contact").innerText(), /Dubuque, Iowa 52001/);
+    assert.match(await page.locator("#contact").innerText(), /Iowa · Illinois · Wisconsin/);
+    assert.match(await page.locator("#contact").innerText(), /8:00 AM–5:00 PM/);
+    assert.match(await page.locator("#quote").innerText(), /REQUEST A QUOTE/i);
+    assert.equal(await page.locator("#quoteForm input[required], #quoteForm select[required], #quoteForm textarea[required]").count(), 5);
+    assert.equal(await page.locator('a[href="mailto:tommybrokus052184@gmail.com"]').count(), 2);
+    assert.equal(await page.locator("#serviceRows").count(), 0);
+    assert.doesNotMatch(await page.locator("body").innerText(), /Northstar Logistics|Service Schedule/);
+    assert.equal(await page.locator('a[href="#schedule"], a[href="schedule.html"]').count(), 0);
+    const pageWidth = await page.evaluate(() => ({
+      scroll: document.documentElement.scrollWidth,
+      client: document.documentElement.clientWidth
+    }));
+    assert.equal(pageWidth.scroll, pageWidth.client, "public landing page should not overflow on mobile");
+  } finally {
+    if (browser) await browser.close();
+    await server.close();
+  }
+});
 
 test("browser CRUD and Dataverse mapping work on desktop and mobile", async () => {
   assert.equal(mapping.primaryKey, "id");
@@ -66,7 +98,10 @@ test("browser CRUD and Dataverse mapping work on desktop and mobile", async () =
         });
         page.on("pageerror", error => browserErrors.push(`page: ${error.message}`));
 
-        await page.goto(server.url);
+        await page.goto(server.scheduleUrl);
+        assert.equal(await page.locator('meta[name="robots"]').getAttribute("content"), "noindex, nofollow");
+        assert.match(await page.locator(".notice").innerText(), /not password-protected/);
+        assert.match(await page.locator(".notice").innerText(), /stored in this browser only/);
         assert.equal(await page.locator("#serviceRows tr").count(), 3);
         const seedIds = await page.locator("#serviceRows button[data-action='edit']")
           .evaluateAll(buttons => buttons.map(button => button.dataset.id));
@@ -85,6 +120,9 @@ test("browser CRUD and Dataverse mapping work on desktop and mobile", async () =
         const formGridColumns = await page.locator(".form-grid")
           .evaluate(element => getComputedStyle(element).gridTemplateColumns.trim().split(/\s+/).length);
         assert.equal(formGridColumns, viewport.columns);
+        const dashboardColumns = await page.locator(".dashboard")
+          .evaluate(element => getComputedStyle(element).gridTemplateColumns.trim().split(/\s+/).length);
+        assert.equal(dashboardColumns, viewport.columns);
 
         await page.getByRole("button", { name: /New Service/ }).click();
         const requiredFields = Object.entries(mapping.fields)
@@ -157,6 +195,82 @@ test("browser CRUD and Dataverse mapping work on desktop and mobile", async () =
         await confirmDeleteClick;
         assert.equal(await page.locator("#serviceRows tr").filter({ hasText: "QA CRUD Edited" }).count(), 0);
         assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem("tommys-fleet-services")).length), 3);
+
+        const dispatchDates = await page.evaluate(() => {
+          const format = date => [
+            date.getFullYear(),
+            String(date.getMonth() + 1).padStart(2, "0"),
+            String(date.getDate()).padStart(2, "0")
+          ].join("-");
+          const today = new Date();
+          const past = new Date(today);
+          const upcoming = new Date(today);
+          past.setDate(past.getDate() - 2);
+          upcoming.setDate(upcoming.getDate() + 2);
+          return { today: format(today), past: format(past), upcoming: format(upcoming) };
+        });
+        await page.evaluate(({ today, past, upcoming }) => {
+          localStorage.setItem("tommys-fleet-services", JSON.stringify([
+            { id: "00000000-0000-4000-8000-000000000011", customer: "Today Dispatch", vehicle: "Unit-Today", service: "Exterior Wash", date: today, status: "In Progress" },
+            { id: "00000000-0000-4000-8000-000000000012", customer: "Future Dispatch", vehicle: "Unit-Future", service: "Full Detail", date: upcoming, status: "Scheduled" },
+            { id: "00000000-0000-4000-8000-000000000013", customer: "Past Dispatch", vehicle: "Unit-Past", service: "Metal Polishing", date: past, status: "Scheduled" },
+            { id: "00000000-0000-4000-8000-000000000014", customer: "Completed Dispatch", vehicle: "Unit-Done", service: "Exterior Wash", date: upcoming, status: "Completed" }
+          ]));
+        }, dispatchDates);
+        await page.reload();
+
+        assert.match(await page.locator("#todayCount").innerText(), /^1 service$/);
+        assert.match(await page.locator("#upcomingCount").innerText(), /^1 service$/);
+        assert.match(await page.locator("#todayServices").innerText(), /Today Dispatch/);
+        assert.match(await page.locator("#upcomingServices").innerText(), /Future Dispatch/);
+        assert.doesNotMatch(await page.locator("#upcomingServices").innerText(), /Completed Dispatch/);
+        assert.deepEqual(
+          await page.locator("#serviceRows tr").evaluateAll(rows => rows.map(row => row.dataset.id)),
+          [
+            "00000000-0000-4000-8000-000000000011",
+            "00000000-0000-4000-8000-000000000012",
+            "00000000-0000-4000-8000-000000000013",
+            "00000000-0000-4000-8000-000000000014"
+          ],
+          "today and upcoming services should precede past and completed services"
+        );
+
+        await page.locator("#searchInput").fill("Today Dispatch");
+        assert.deepEqual(
+          await page.locator("#serviceRows tr").evaluateAll(rows => rows.map(row => row.dataset.id)),
+          ["00000000-0000-4000-8000-000000000011"]
+        );
+        await page.locator("#searchInput").fill("Unit-Future");
+        assert.deepEqual(
+          await page.locator("#serviceRows tr").evaluateAll(rows => rows.map(row => row.dataset.id)),
+          ["00000000-0000-4000-8000-000000000012"]
+        );
+
+        await page.locator("#searchInput").fill("");
+        await page.locator("#statusFilter").selectOption("Scheduled");
+        assert.deepEqual(
+          await page.locator("#serviceRows tr").evaluateAll(rows => rows.map(row => row.dataset.id)),
+          [
+            "00000000-0000-4000-8000-000000000012",
+            "00000000-0000-4000-8000-000000000013"
+          ]
+        );
+        assert.match(await page.locator("#todayCount").innerText(), /^0 services$/);
+        assert.match(await page.locator("#upcomingCount").innerText(), /^1 service$/);
+        await page.locator("#statusFilter").selectOption("");
+        await page.locator("#dateFrom").fill(dispatchDates.today);
+        await page.locator("#dateTo").fill(dispatchDates.upcoming);
+        assert.deepEqual(
+          await page.locator("#serviceRows tr").evaluateAll(rows => rows.map(row => row.dataset.id)),
+          [
+            "00000000-0000-4000-8000-000000000011",
+            "00000000-0000-4000-8000-000000000012",
+            "00000000-0000-4000-8000-000000000014"
+          ],
+          "date range should include both endpoints and keep completed work last"
+        );
+        assert.match(await page.locator("#todayCount").innerText(), /^1 service$/);
+        assert.match(await page.locator("#upcomingCount").innerText(), /^1 service$/);
 
         if (viewport.name === "mobile") {
           const tableScrolls = await page.locator("table").evaluate(table =>

@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#102a43">
+  <title>Internal Service Schedule | Tommy's Fleet Washing</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #102a43;
+      --blue: #1677a6;
+      --cream: #f7fafc;
+      --ink: #1f2933;
+      --muted: #627d98;
+      --line: #d9e2ec;
+      --danger: #c53030;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: #f2f7f9; color: var(--ink); font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px clamp(20px, 5vw, 64px); background: var(--navy); color: white; }
+    header h1 { margin: 0; font-size: 20px; }
+    header p { margin: 4px 0 0; color: #b8d8ea; font-size: 13px; }
+    header a { color: white; font-size: 13px; font-weight: 700; }
+    main { max-width: 1180px; margin: 30px auto; padding: 0 20px 48px; }
+    .notice { margin-bottom: 20px; padding: 14px 16px; border: 1px solid #f0c36d; border-radius: 8px; background: #fff8e6; color: #674b12; font-size: 13px; line-height: 1.5; }
+    .toolbar { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 16px; }
+    .toolbar h2 { margin: 0 0 4px; color: var(--navy); }
+    .toolbar p { margin: 0; color: var(--muted); }
+    button { border: 0; border-radius: 8px; padding: 11px 15px; cursor: pointer; font: inherit; font-weight: 700; background: var(--blue); color: white; }
+    button.secondary { background: white; color: var(--navy); border: 1px solid var(--line); }
+    button.danger { background: var(--danger); }
+    .dashboard { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; }
+    .dashboard-card, .card { overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: white; box-shadow: 0 10px 28px rgba(16,42,67,.07); }
+    .dashboard-card { padding: 18px; }
+    .dashboard-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .dashboard-heading h2 { margin: 0; color: var(--navy); font-size: 18px; }
+    .dashboard-count { color: var(--muted); font-size: 13px; font-weight: 700; }
+    .service-list { display: grid; gap: 10px; margin: 14px 0 0; padding: 0; list-style: none; }
+    .service-list li { padding-top: 10px; border-top: 1px solid var(--line); }
+    .service-list strong, .service-list span { display: block; }
+    .service-list span, .list-empty { color: var(--muted); font-size: 13px; }
+    .filters { display: grid; grid-template-columns: minmax(200px, 2fr) repeat(3, minmax(130px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    label { display: grid; gap: 7px; font-size: 13px; font-weight: 800; }
+    input, select { width: 100%; padding: 10px 11px; border: 1px solid var(--line); border-radius: 8px; background: white; font: inherit; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 14px 16px; border-bottom: 1px solid var(--line); text-align: left; }
+    th { background: var(--cream); color: var(--muted); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover { background: #fbfdff; }
+    .status { display: inline-block; padding: 5px 8px; border-radius: 999px; font-size: 12px; font-weight: 800; }
+    .status.Scheduled { background: #dbeafe; color: #1d4ed8; }
+    .status.In-Progress { background: #fef3c7; color: #92400e; }
+    .status.Completed { background: #dcfce7; color: #166534; }
+    .actions { display: flex; gap: 8px; }
+    .actions button { padding: 7px 9px; font-size: 12px; }
+    .empty { padding: 48px 16px; color: var(--muted); text-align: center; }
+    dialog { width: min(520px, calc(100% - 32px)); padding: 0; border: 0; border-radius: 12px; box-shadow: 0 20px 60px rgba(16,42,67,.28); }
+    dialog::backdrop { background: rgba(16,42,67,.48); }
+    form { padding: 22px; }
+    form h3 { margin: 0 0 18px; color: var(--navy); }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .full { grid-column: 1 / -1; }
+    .form-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+    @media (max-width: 760px) {
+      .toolbar { align-items: flex-start; }
+      .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .search-field { grid-column: 1 / -1; }
+      .dashboard { grid-template-columns: 1fr; }
+      table { display: block; overflow-x: auto; }
+      th, td { min-width: 130px; }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 460px) {
+      header { align-items: flex-start; flex-direction: column; }
+      .toolbar { flex-direction: column; }
+      .filters { grid-template-columns: 1fr; }
+      .search-field { grid-column: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Tommy's Fleet Washing</h1>
+      <p>Internal service schedule</p>
+    </div>
+    <a href="index.html">View public website</a>
+  </header>
+  <main>
+    <aside class="notice" role="note">Internal demo only: this page is not password-protected. Service records are stored in this browser only and are not shared or backed up.</aside>
+    <div class="toolbar">
+      <div>
+        <h2>Service Schedule</h2>
+        <p id="summary">Manage fleet washing appointments</p>
+      </div>
+      <button id="newButton" type="button">+ New Service</button>
+    </div>
+    <section class="dashboard" aria-label="Dispatch overview">
+      <article class="dashboard-card">
+        <div class="dashboard-heading">
+          <h2>Today</h2>
+          <span id="todayCount" class="dashboard-count" aria-live="polite"></span>
+        </div>
+        <ul id="todayServices" class="service-list"></ul>
+      </article>
+      <article class="dashboard-card">
+        <div class="dashboard-heading">
+          <h2>Upcoming</h2>
+          <span id="upcomingCount" class="dashboard-count" aria-live="polite"></span>
+        </div>
+        <ul id="upcomingServices" class="service-list"></ul>
+      </article>
+    </section>
+    <section class="filters" aria-label="Filter services">
+      <label class="search-field">Search customer or vehicle
+        <input id="searchInput" type="search" placeholder="Customer or vehicle">
+      </label>
+      <label>Status
+        <select id="statusFilter">
+          <option value="">All statuses</option>
+          <option>Scheduled</option>
+          <option>In Progress</option>
+          <option>Completed</option>
+        </select>
+      </label>
+      <label>From date
+        <input id="dateFrom" type="date">
+      </label>
+      <label>To date
+        <input id="dateTo" type="date">
+      </label>
+    </section>
+    <section class="card" aria-label="Service schedule">
+      <table>
+        <thead>
+          <tr><th>Customer</th><th>Vehicle</th><th>Service</th><th>Date</th><th>Status</th><th>Actions</th></tr>
+        </thead>
+        <tbody id="serviceRows"></tbody>
+      </table>
+    </section>
+  </main>
+  <dialog id="serviceDialog">
+    <form id="serviceForm">
+      <h3 id="dialogTitle">Add a service</h3>
+      <input id="serviceId" type="hidden">
+      <div class="form-grid">
+        <label class="full">Customer
+          <input id="customer" required maxlength="80" placeholder="Customer name">
+        </label>
+        <label>Vehicle
+          <input id="vehicle" required maxlength="40" placeholder="Unit or plate">
+        </label>
+        <label>Service
+          <select id="service" required>
+            <option>Exterior Wash</option>
+            <option>Full Detail</option>
+            <option>Metal Polishing</option>
+          </select>
+        </label>
+        <label>Service Date
+          <input id="date" type="date" required>
+        </label>
+        <label>Status
+          <select id="status" required>
+            <option>Scheduled</option>
+            <option>In Progress</option>
+            <option>Completed</option>
+          </select>
+        </label>
+      </div>
+      <div class="form-actions">
+        <button class="secondary" id="cancelButton" type="button">Cancel</button>
+        <button type="submit">Save Service</button>
+      </div>
+    </form>
+  </dialog>
+  <script>
+    const STORAGE_KEY = "tommys-fleet-services";
+    const seed = [
+      { id: "00000000-0000-4000-8000-000000000001", customer: "Northstar Logistics", vehicle: "Truck 104", service: "Exterior Wash", date: "2026-12-08", status: "Scheduled" },
+      { id: "00000000-0000-4000-8000-000000000002", customer: "Red Oak Transport", vehicle: "Trailer 22", service: "Metal Polishing", date: "2026-12-09", status: "In Progress" },
+      { id: "00000000-0000-4000-8000-000000000003", customer: "Atlas Hauling", vehicle: "Truck 317", service: "Full Detail", date: "2026-12-05", status: "Completed" }
+    ];
+    const dialog = document.querySelector("#serviceDialog");
+    const form = document.querySelector("#serviceForm");
+    const rows = document.querySelector("#serviceRows");
+    const todayServices = document.querySelector("#todayServices");
+    const upcomingServices = document.querySelector("#upcomingServices");
+    let services = loadServices();
+
+    function loadServices() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        return Array.isArray(saved) ? saved : seed;
+      } catch {
+        return seed;
+      }
+    }
+
+    function saveServices() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(services));
+      render();
+    }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+      })[char]);
+    }
+
+    function localDateString(date = new Date()) {
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, "0");
+      const day = String(date.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    }
+
+    function getFilteredServices() {
+      const search = document.querySelector("#searchInput").value.trim().toLocaleLowerCase();
+      const status = document.querySelector("#statusFilter").value;
+      const from = document.querySelector("#dateFrom").value;
+      const to = document.querySelector("#dateTo").value;
+      return services.filter(item =>
+        (!search || item.customer.toLocaleLowerCase().includes(search) || item.vehicle.toLocaleLowerCase().includes(search)) &&
+        (!status || item.status === status) &&
+        (!from || item.date >= from) &&
+        (!to || item.date <= to)
+      );
+    }
+
+    function renderServiceList(container, items, emptyMessage) {
+      container.innerHTML = items.length
+        ? items.map(item => `
+          <li>
+            <strong>${escapeHtml(item.customer)} | ${escapeHtml(item.vehicle)}</strong>
+            <span>${escapeHtml(item.service)} | ${escapeHtml(item.date)} | ${escapeHtml(item.status)}</span>
+          </li>`).join("")
+        : `<li class="list-empty">${emptyMessage}</li>`;
+    }
+
+    function render() {
+      const filtered = getFilteredServices();
+      const today = localDateString();
+      const byDateAndCustomer = (a, b) => a.date.localeCompare(b.date) || a.customer.localeCompare(b.customer);
+      const todayItems = filtered.filter(item => item.date === today).sort(byDateAndCustomer);
+      const upcomingItems = filtered
+        .filter(item => item.date > today && item.status !== "Completed")
+        .sort(byDateAndCustomer);
+      const ordered = [...filtered].sort((a, b) => {
+        const group = item => item.status === "Completed" ? 3 : item.date === today ? 0 : item.date > today ? 1 : 2;
+        return group(a) - group(b) || a.date.localeCompare(b.date);
+      });
+
+      document.querySelector("#summary").textContent =
+        `${filtered.length} of ${services.length} service${services.length === 1 ? "" : "s"} shown`;
+      document.querySelector("#todayCount").textContent = `${todayItems.length} service${todayItems.length === 1 ? "" : "s"}`;
+      document.querySelector("#upcomingCount").textContent = `${upcomingItems.length} service${upcomingItems.length === 1 ? "" : "s"}`;
+      renderServiceList(todayServices, todayItems, "No services scheduled for today.");
+      renderServiceList(upcomingServices, upcomingItems, "No upcoming services.");
+      rows.innerHTML = ordered.length ? ordered.map(item => `
+        <tr data-id="${escapeHtml(item.id)}">
+          <td>${escapeHtml(item.customer)}</td>
+          <td>${escapeHtml(item.vehicle)}</td>
+          <td>${escapeHtml(item.service)}</td>
+          <td>${escapeHtml(item.date)}</td>
+          <td><span class="status ${escapeHtml(item.status.replaceAll(" ", "-"))}">${escapeHtml(item.status)}</span></td>
+          <td><div class="actions">
+            <button class="secondary" type="button" data-action="edit" data-id="${escapeHtml(item.id)}">Edit</button>
+            <button class="danger" type="button" data-action="delete" data-id="${escapeHtml(item.id)}">Delete</button>
+          </div></td>
+        </tr>`).join("") : `<tr><td class="empty" colspan="6">${services.length ? "No services match these filters." : "No services yet. Create one to get started."}</td></tr>`;
+    }
+
+    function openCreate() {
+      form.reset();
+      document.querySelector("#serviceId").value = "";
+      document.querySelector("#dialogTitle").textContent = "Add a service";
+      document.querySelector("#date").value = localDateString();
+      dialog.showModal();
+    }
+
+    function openEdit(id) {
+      const item = services.find(service => service.id === id);
+      if (!item) return;
+      document.querySelector("#dialogTitle").textContent = "Edit service";
+      document.querySelector("#serviceId").value = item.id;
+      document.querySelector("#customer").value = item.customer;
+      document.querySelector("#vehicle").value = item.vehicle;
+      document.querySelector("#service").value = item.service;
+      document.querySelector("#date").value = item.date;
+      document.querySelector("#status").value = item.status;
+      dialog.showModal();
+    }
+
+    document.querySelector("#newButton").addEventListener("click", openCreate);
+    document.querySelector("#cancelButton").addEventListener("click", () => dialog.close());
+    document.querySelector("#searchInput").addEventListener("input", render);
+    document.querySelector("#statusFilter").addEventListener("change", render);
+    document.querySelector("#dateFrom").addEventListener("change", render);
+    document.querySelector("#dateTo").addEventListener("change", render);
+    rows.addEventListener("click", event => {
+      const button = event.target.closest("button[data-action]");
+      if (!button) return;
+      if (button.dataset.action === "edit") openEdit(button.dataset.id);
+      if (button.dataset.action === "delete") {
+        const item = services.find(service => service.id === button.dataset.id);
+        if (item && confirm(`Delete ${item.customer}'s service?`)) {
+          services = services.filter(service => service.id !== button.dataset.id);
+          saveServices();
+        }
+      }
+    });
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      const id = document.querySelector("#serviceId").value;
+      const item = {
+        id: id || crypto.randomUUID(),
+        customer: document.querySelector("#customer").value.trim(),
+        vehicle: document.querySelector("#vehicle").value.trim(),
+        service: document.querySelector("#service").value,
+        date: document.querySelector("#date").value,
+        status: document.querySelector("#status").value
+      };
+      if (id) services = services.map(service => service.id === id ? item : service);
+      else services.push(item);
+      saveServices();
+      dialog.close();
+    });
+    render();
+  </script>
+</body>
+</html>
