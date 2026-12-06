@@ -2,7 +2,7 @@
   "product": "Tommy's Fleet Washing",
   "evidenceType": "metadata",
   "status": "validated",
-  "verifiedAt": "2026-12-06T01:36:42Z",
+  "verifiedAt": "2026-12-06T01:44:18Z",
   "mappingFile": "config/dataverse-mapping.json",
   "entity": {
     "logicalName": "tfw_service",

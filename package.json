@@ -2,6 +2,9 @@
   "name": "tommys-fleet-washing",
   "version": "1.0.0",
   "private": true,
+  "scripts": {
+    "test": "node --test qa/browser-verification.test.js"
+  },
   "devDependencies": {
     "playwright": "^1.65.2"
   }

@@ -28,8 +28,8 @@
   ],
   "persistence": "browser-local-storage",
   "verification": {
-    "tool": "Playwright Chromium",
-    "verifiedAt": "2026-12-06T01:36:42Z",
+    "tool": "Playwright Chromium via npm test",
+    "verifiedAt": "2026-12-06T01:44:18Z",
     "viewports": ["desktop 1280x800", "mobile 390x844"],
     "results": {
       "createAndRenderAllFields": "passed",

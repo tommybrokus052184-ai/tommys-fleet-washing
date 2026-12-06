@@ -37,6 +37,18 @@ Browser verification: Playwright Chromium, 2026-12-06. Desktop viewport: 1280x80
 
 Dataverse mapping verification: app record fields, required controls, choice values, text limits, date input, and UUID primary key match `config/dataverse-mapping.json`.
 
+## Automated browser verification
+
+Install dependencies and Chromium, then run the repeatable desktop/mobile CRUD and mapping suite:
+
+```bash
+npm ci
+npx playwright install chromium
+npm test
+```
+
+The test starts a temporary local server and checks browser/page errors. GitHub Actions runs the same suite on pushes and pull requests in `.github/workflows/browser-qa.yml`.
+
 ## Suggested local server
 
 ```bash

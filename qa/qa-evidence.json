@@ -2,7 +2,7 @@
   "product": "Tommy's Fleet Washing",
   "suite": "Static app QA",
   "status": "passed",
-  "generatedAt": "2026-12-06T01:36:42Z",
+  "generatedAt": "2026-12-06T01:44:18Z",
   "scope": [
     "Responsive static application",
     "Create, read, update, and delete service records",
@@ -33,8 +33,11 @@
     }
   ],
   "browserVerification": {
-    "tool": "Playwright Chromium",
-    "verifiedAt": "2026-12-06T01:36:42Z",
+    "tool": "Playwright Chromium via npm test",
+    "verifiedAt": "2026-12-06T01:44:18Z",
+    "localResult": "passed after npm ci",
+    "ciWorkflow": ".github/workflows/browser-qa.yml",
+    "hostedCi": "pending push or pull request",
     "viewports": [
       {"name": "desktop", "width": 1280, "height": 800, "result": "passed"},
       {"name": "mobile", "width": 390, "height": 844, "result": "passed"}

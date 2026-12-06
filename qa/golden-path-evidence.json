@@ -35,9 +35,9 @@
     }
   ],
   "status": "passed",
-  "verifiedAt": "2026-12-06T01:36:42Z",
+  "verifiedAt": "2026-12-06T01:44:18Z",
   "verification": {
-    "tool": "Playwright Chromium",
+    "tool": "Playwright Chromium via npm test",
     "viewports": ["desktop 1280x800", "mobile 390x844"],
     "result": "Create, reload persistence, edit status to Completed, and confirmed deletion passed at both viewport sizes.",
     "consoleErrors": []
