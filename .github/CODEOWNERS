@@ -1,0 +1,4 @@
+# Add paths or files to this repository that should not be released.
+# Keep secrets and local environment files out of version control.
+
+* @tommybrokus052184-ai
