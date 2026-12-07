@@ -3,169 +3,112 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Tommy's Fleet Washing provides fleet washing, vehicle detailing, and metal polishing solutions.">
-  <meta name="theme-color" content="#102a43">
-  <title>Tommy's Fleet Washing | Detailing &amp; Metal Polishing</title>
+  <meta name="description" content="Tommy's Fleet Washing provides mobile and shop-based fleet washing, detailing, paint protection, engine cleaning, oxidation correction, and aluminum and stainless-steel polishing across Iowa, Illinois, and Wisconsin.">
+  <meta name="theme-color" content="#0C3A5B">
+  <title>Tommy's Fleet Washing | Detailing &amp; Metal Polishing Solutions</title>
   <style>
     :root {
       color-scheme: light;
-      --navy: #102a43;
-      --blue: #1677a6;
-      --sky: #dff3fb;
+      --navy: #0C3A5B;
+      --blue: #177FBF;
+      --silver: #D9D9D9;
+      --white: #FFFFFF;
+      --sky: #EAF5FA;
       --orange: #f59e0b;
       --ink: #1f2933;
       --muted: #627d98;
       --line: #d9e2ec;
     }
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-      color: var(--ink);
-      background: #fff;
-      min-height: 100vh;
-    }
-    header {
-      background: var(--navy);
-      color: white;
-      padding: 16px clamp(20px, 5vw, 64px);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
+    body { margin: 0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--white); min-height: 100vh; }
+    header { background: var(--navy); color: white; padding: 16px clamp(20px, 5vw, 64px); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
     .brand { display: flex; align-items: center; gap: 12px; }
     .brand-copy h1 { margin: 0; font-size: 18px; letter-spacing: -.02em; }
-    .brand-copy p { margin: 3px 0 0; color: #b8d8ea; font-size: 12px; }
-    .header-mark {
-      width: 42px; height: 42px; border: 2px solid var(--orange);
-      border-radius: 12px; display: grid; place-items: center;
-      font-weight: 900; color: #fff; flex: 0 0 auto; letter-spacing: -.08em;
-    }
+    .brand-copy p { margin: 3px 0 0; color: #c4ddeb; font-size: 12px; }
+    .header-mark { width: 42px; height: 42px; border: 2px solid var(--silver); border-radius: 12px; display: grid; place-items: center; font-weight: 900; color: #fff; flex: 0 0 auto; letter-spacing: -.08em; }
     .site-nav { display: flex; align-items: center; gap: 28px; }
     .site-nav a { color: #e6f4fb; text-decoration: none; font-size: 14px; font-weight: 700; }
-    .site-nav a:hover, .site-nav a:focus-visible { color: var(--orange); }
-    .site-nav .nav-cta { background: var(--orange); color: var(--navy); padding: 10px 14px; border-radius: 8px; }
-    .site-nav .nav-cta:hover, .site-nav .nav-cta:focus-visible { color: var(--navy); background: #ffc044; }
+    .site-nav a:hover, .site-nav a:focus-visible { color: var(--silver); }
+    .site-nav .nav-cta { background: var(--blue); color: white; padding: 10px 14px; border-radius: 8px; }
+    .site-nav .nav-cta:hover, .site-nav .nav-cta:focus-visible { background: #2093d4; }
     main { padding: 0 0 50px; }
-    .hero { overflow: hidden; color: white; background: radial-gradient(ellipse at 78% 45%, #1b5973 0%, transparent 36%), linear-gradient(115deg, #102a43 8%, #123a54 66%, #0c2a40 100%); }
+    .hero { overflow: hidden; color: white; background: radial-gradient(ellipse at 78% 45%, #177FBF 0%, transparent 38%), linear-gradient(115deg, #0C3A5B 8%, #15567e 66%, #082f4b 100%); }
     .hero-inner { width: min(1180px, calc(100% - 40px)); min-height: 530px; margin: auto; display: grid; grid-template-columns: 1.02fr .98fr; align-items: center; gap: 24px; padding: 64px 0; }
-    .hero-copy { position: relative; z-index: 1; }
-    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: #b8d8ea; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
-    .eyebrow::before { content: ""; width: 25px; height: 2px; background: var(--orange); }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: #c4ddeb; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 25px; height: 2px; background: var(--silver); }
     .hero h2 { max-width: 620px; margin: 20px 0 16px; font-size: clamp(42px, 6vw, 72px); line-height: .99; letter-spacing: -.055em; }
     .hero h2 span { color: #83d2e8; }
-    .hero-copy > p { max-width: 500px; margin: 0; color: #c4d9e6; font-size: 17px; line-height: 1.7; }
-    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 30px; }
-    .hero-actions a { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 18px; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 800; }
-    .hero-actions .primary { background: var(--orange); color: var(--navy); }
-    .hero-actions .primary:hover { background: #ffc044; }
-    .hero-actions .secondary-link { border: 1px solid #6c8a9e; color: white; }
-    .hero-actions .secondary-link:hover { border-color: white; }
-    .hero-note { display: flex; align-items: center; gap: 9px; margin-top: 30px; color: #b8d8ea; font-size: 12px; font-weight: 700; }
+    .hero-copy > p { max-width: 540px; margin: 0; color: #c4d9e6; font-size: 17px; line-height: 1.7; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .hero-actions a { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 18px; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 900; }
+    .hero-actions .primary { background: var(--blue); color: white; }
+    .hero-actions .primary:hover { background: #2093d4; }
+    .hero-actions .secondary-link { border: 1px solid #89aec3; color: white; }
+    .hero-note { display: flex; align-items: center; gap: 9px; margin-top: 30px; color: #c4ddeb; font-size: 12px; font-weight: 700; }
     .hero-note::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #71d5ac; box-shadow: 0 0 0 4px rgba(113,213,172,.15); }
     .hero-visual { position: relative; display: grid; place-items: center; min-height: 330px; }
-    .hero-orbit { position: absolute; width: min(42vw, 410px); aspect-ratio: 1; border: 1px solid rgba(184,216,234,.17); border-radius: 50%; }
-    .hero-orbit::before, .hero-orbit::after { content: ""; position: absolute; border: 1px solid rgba(184,216,234,.13); border-radius: 50%; inset: 9%; }
+    .hero-orbit { position: absolute; width: min(42vw, 410px); aspect-ratio: 1; border: 1px solid rgba(217,217,217,.22); border-radius: 50%; }
+    .hero-orbit::before, .hero-orbit::after { content: ""; position: absolute; border: 1px solid rgba(217,217,217,.16); border-radius: 50%; inset: 9%; }
     .hero-orbit::after { inset: 20%; }
     .truck-art { position: relative; width: min(100%, 560px); filter: drop-shadow(0 26px 35px rgba(0,0,0,.24)); }
-    .hero-stamp { position: absolute; right: 2%; bottom: 6%; display: grid; place-items: center; width: 104px; height: 104px; border: 1px solid rgba(255,255,255,.25); border-radius: 50%; background: rgba(16,42,67,.7); color: white; text-align: center; font-size: 10px; font-weight: 800; line-height: 1.4; letter-spacing: .1em; text-transform: uppercase; transform: rotate(9deg); }
-    .hero-stamp strong { color: var(--orange); font-size: 19px; letter-spacing: 0; }
+    .hero-stamp { position: absolute; right: 2%; bottom: 6%; display: grid; place-items: center; width: 104px; height: 104px; border: 1px solid rgba(255,255,255,.25); border-radius: 50%; background: rgba(8,47,75,.72); color: #d9d9d9; font-size: 9px; text-align: center; }
+    .hero-stamp strong { color: white; font-size: 19px; }
     .service-section, .about-section, .contact-section { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
     .service-section { padding: 84px 0 76px; }
-    .section-heading { max-width: 650px; margin-bottom: 32px; }
+    .section-heading { max-width: 720px; margin-bottom: 32px; }
     .section-kicker { color: var(--blue); font-size: 12px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
     .section-heading h2, .about-copy h2 { margin: 10px 0 12px; color: var(--navy); font-size: clamp(30px, 4vw, 44px); line-height: 1.08; letter-spacing: -.04em; }
     .section-heading p, .about-copy p { margin: 0; color: var(--muted); line-height: 1.7; }
     .service-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
     .service-card { position: relative; min-height: 225px; padding: 24px; border: 1px solid var(--line); border-radius: 12px; background: white; transition: transform .18s ease, box-shadow .18s ease; }
-    .service-card:hover { transform: translateY(-3px); box-shadow: 0 14px 32px rgba(16,42,67,.09); }
+    .service-card:hover { transform: translateY(-3px); box-shadow: 0 14px 32px rgba(12,58,91,.09); }
     .service-number { color: #8ca4b5; font-size: 12px; font-weight: 900; letter-spacing: .1em; }
     .service-icon { display: grid; place-items: center; width: 42px; height: 42px; margin: 18px 0 16px; border-radius: 10px; background: var(--sky); color: var(--blue); font-size: 18px; font-weight: 900; }
     .service-card h3 { margin: 0 0 8px; color: var(--navy); font-size: 19px; }
     .service-card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
-    .about-section { display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px; align-items: center; padding: 8px 0 84px; }
-    .about-panel { position: relative; display: grid; place-items: center; min-height: 250px; overflow: hidden; border-radius: 14px; background: linear-gradient(135deg, #dff3fb, #eff7f8 58%, #f9e9c9); }
-    .about-panel::before, .about-panel::after { content: ""; position: absolute; width: 170px; height: 170px; border: 1px solid rgba(22,119,166,.18); border-radius: 50%; }
+    .pricing-section { background: #f4f8fa; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .pricing-inner { width: min(1180px, calc(100% - 40px)); margin: auto; padding: 72px 0; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .price-card { background: white; border: 1px solid var(--line); border-radius: 12px; padding: 24px; }
+    .price-card h3 { margin: 0 0 10px; color: var(--navy); font-size: 18px; }
+    .price-card strong { display: block; color: var(--blue); font-size: 24px; }
+    .price-card p { margin: 10px 0 0; color: var(--muted); line-height: 1.55; }
+    .about-section { display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px; align-items: center; padding: 84px 0; }
+    .about-panel { position: relative; display: grid; place-items: center; min-height: 250px; overflow: hidden; border-radius: 14px; background: linear-gradient(135deg, #eaf5fa, #eff7f8 58%, #f2f3f3); }
+    .about-panel::before, .about-panel::after { content: ""; position: absolute; width: 170px; height: 170px; border: 1px solid rgba(23,127,191,.18); border-radius: 50%; }
     .about-panel::after { width: 230px; height: 230px; }
-    .about-panel strong { z-index: 1; max-width: 240px; color: var(--navy); text-align: center; font-size: 27px; line-height: 1.1; letter-spacing: -.04em; }
+    .about-panel strong { z-index: 1; max-width: 240px; color: var(--navy); text-align: center; font-size: 27px; line-height: 1.1; }
     .about-copy p + p { margin-top: 12px; }
     .contact-section { padding: 0 0 84px; }
     .contact-card { display: grid; grid-template-columns: 1.1fr repeat(4, 1fr); overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: #f4f8fa; }
     .contact-intro { padding: 28px; background: var(--navy); color: white; }
     .contact-intro .section-kicker { color: #83d2e8; }
-    .contact-intro h2 { margin: 10px 0 10px; font-size: 26px; line-height: 1.1; letter-spacing: -.035em; }
+    .contact-intro h2 { margin: 10px 0 10px; font-size: 26px; }
     .contact-intro p { margin: 0; color: #c4d9e6; font-size: 14px; line-height: 1.6; }
     .contact-detail { display: flex; flex-direction: column; justify-content: center; gap: 8px; min-width: 0; padding: 22px; border-left: 1px solid var(--line); }
     .contact-detail h3 { margin: 0; color: var(--muted); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
     .contact-detail p, .contact-detail a { margin: 0; color: var(--navy); font-size: 15px; font-weight: 800; line-height: 1.5; text-decoration: none; }
-    .contact-detail a:hover, .contact-detail a:focus-visible { color: var(--blue); text-decoration: underline; }
     .quote-section { width: min(1180px, calc(100% - 40px)); margin: 0 auto; padding: 0 0 84px; }
-    .quote-card { display: grid; grid-template-columns: .75fr 1.25fr; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+    .quote-card { display: grid; grid-template-columns: .75fr 1.25fr; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; }
     .quote-intro { padding: 32px; background: #eff7fa; }
-    .quote-intro h2 { margin: 10px 0 12px; color: var(--navy); font-size: 30px; line-height: 1.1; letter-spacing: -.04em; }
+    .quote-intro h2 { margin: 10px 0 12px; color: var(--navy); font-size: 30px; }
     .quote-intro p { margin: 0; color: var(--muted); line-height: 1.65; }
     .quote-intro a { display: inline-block; margin-top: 18px; color: var(--blue); font-weight: 800; text-decoration: none; }
-    .quote-intro a:hover, .quote-intro a:focus-visible { text-decoration: underline; }
     .quote-form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 32px; }
     .quote-form label { display: grid; gap: 7px; color: var(--navy); font-size: 12px; font-weight: 800; }
     .quote-form input, .quote-form select, .quote-form textarea { width: 100%; border: 1px solid #bcccdc; border-radius: 8px; background: white; color: var(--ink); font: inherit; font-size: 14px; }
     .quote-form input, .quote-form select { height: 44px; padding: 0 12px; }
     .quote-form textarea { min-height: 112px; resize: vertical; padding: 10px 12px; }
-    .quote-form .full-width { grid-column: 1 / -1; }
-    .quote-form button { min-height: 46px; border: 0; border-radius: 8px; background: var(--orange); color: var(--navy); font: inherit; font-size: 14px; font-weight: 900; cursor: pointer; }
-    .quote-form button:hover, .quote-form button:focus-visible { background: #ffc044; }
+    .full-width { grid-column: 1 / -1; }
+    .quote-form button { min-height: 46px; border: 0; border-radius: 8px; background: var(--blue); color: white; font: inherit; font-size: 14px; font-weight: 900; cursor: pointer; }
     .quote-status { margin: 0; min-height: 20px; color: var(--muted); font-size: 12px; }
-    footer { display: flex; justify-content: space-between; gap: 16px; padding: 22px max(20px, calc((100% - 1180px) / 2)); background: var(--navy); color: #b8d8ea; font-size: 12px; }
+    footer { display: flex; justify-content: space-between; gap: 16px; padding: 22px max(20px, calc((100% - 1180px) / 2)); background: var(--navy); color: #c4ddeb; font-size: 12px; }
     footer strong, footer a { color: white; }
-    footer a { font-weight: 700; text-decoration: none; }
-    footer a:hover, footer a:focus-visible { text-decoration: underline; }
+    footer a { font-weight: 700; }
     @media (max-width: 760px) {
-      header { align-items: center; }
-      .site-nav { gap: 12px; }
-      .site-nav a { font-size: 12px; }
-      .site-nav .nav-cta { padding: 9px 10px; }
-      .hero-inner { grid-template-columns: 1fr; gap: 6px; padding: 56px 0 42px; }
-      .hero h2 { max-width: 560px; }
-      .hero-visual { min-height: 220px; }
-      .hero-orbit { width: min(68vw, 320px); }
-      .truck-art { width: min(90%, 450px); }
-      .hero-stamp { right: 8%; bottom: 0; width: 82px; height: 82px; font-size: 8px; }
-      .hero-stamp strong { font-size: 16px; }
-      .service-section { padding: 60px 0; }
-      .service-cards { grid-template-columns: 1fr; }
-      .service-card { min-height: auto; }
-      .about-section { grid-template-columns: 1fr; gap: 28px; padding-bottom: 60px; }
-      .contact-section { padding-bottom: 60px; }
-      .contact-card { grid-template-columns: 1fr 1fr; }
-      .contact-intro { grid-column: 1 / -1; }
-      .contact-detail { border-left: 0; border-top: 1px solid var(--line); }
-      .contact-detail:nth-child(odd) { border-left: 1px solid var(--line); }
-      .quote-section { width: min(100% - 32px, 1180px); }
-      .quote-card { grid-template-columns: 1fr; }
-      .quote-form { padding: 24px; }
-      footer { flex-direction: column; }
+      header { align-items: center; }.site-nav { gap: 12px; }.site-nav a { font-size: 12px; }.hero-inner { grid-template-columns: 1fr; padding: 56px 0 42px; }.hero-visual { min-height: 220px; }.service-cards, .pricing-grid { grid-template-columns: 1fr; }.about-section { grid-template-columns: 1fr; gap: 28px; }.contact-card { grid-template-columns: 1fr 1fr; }.contact-intro { grid-column: 1 / -1; }.contact-detail { border-left: 0; border-top: 1px solid var(--line); }.quote-card { grid-template-columns: 1fr; }.quote-section { width: min(100% - 32px, 1180px); } footer { flex-direction: column; }
     }
-    @media (max-width: 460px) {
-      header { padding: 13px 16px; }
-      .brand { gap: 8px; }
-      .brand-copy h1 { font-size: 14px; }
-      .brand-copy p { font-size: 10px; }
-      .header-mark { width: 36px; height: 36px; border-radius: 10px; font-size: 13px; }
-      .site-nav { gap: 10px; }
-      .site-nav a { font-size: 11px; }
-      .site-nav .nav-cta { padding: 8px; }
-      .hero-inner, .service-section, .about-section { width: min(100% - 32px, 1180px); }
-      .hero h2 { font-size: 46px; }
-      .hero-copy > p { font-size: 15px; }
-      .contact-section { width: min(100% - 32px, 1180px); }
-      .contact-card { grid-template-columns: 1fr; }
-      .contact-intro { grid-column: auto; }
-      .contact-detail, .contact-detail:nth-child(odd) { border-left: 0; }
-      .contact-detail + .contact-detail { border-top: 1px solid var(--line); }
-      .quote-form { grid-template-columns: 1fr; }
-      .quote-form .full-width { grid-column: auto; }
-    }
+    @media (max-width: 460px) { header { padding: 13px 16px; }.brand-copy h1 { font-size: 14px; }.brand-copy p { font-size: 10px; }.hero-inner, .service-section, .about-section, .pricing-inner, .contact-section { width: min(100% - 32px, 1180px); }.hero h2 { font-size: 46px; }.contact-card { grid-template-columns: 1fr; }.contact-intro { grid-column: auto; }.quote-form { grid-template-columns: 1fr; padding: 24px; }.full-width { grid-column: auto; } }
   </style>
 </head>
 <body>
@@ -179,6 +122,7 @@
     </div>
     <nav class="site-nav" aria-label="Main navigation">
       <a href="#services">Services</a>
+      <a href="#pricing">Packages</a>
       <a class="nav-cta" href="#contact">Contact Tommy</a>
     </nav>
   </header>
@@ -186,169 +130,73 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-inner">
         <div class="hero-copy">
-          <span class="eyebrow">Fleet care, done right</span>
+          <span class="eyebrow">Mobile onsite + shop-based service</span>
           <h2 id="hero-title">A cleaner fleet.<br><span>A sharper impression.</span></h2>
-          <p>From regular fleet washing to detailed finishes and metal polishing, Tommy's helps your vehicles look ready for the road.</p>
+          <p>Professional fleet washing, interior and exterior detailing, oxidation correction, paint protection, and aluminum and stainless-steel polishing.</p>
           <div class="hero-actions">
-            <a class="primary" href="#services">Explore our services</a>
+            <a class="primary" href="#quote">Request a quote</a>
             <a class="secondary-link" href="tel:+15632359136">Call Tommy</a>
           </div>
-          <div class="hero-note">Fleet washing · Detailing · Metal polishing</div>
+          <div class="hero-note">Iowa · Illinois · Wisconsin</div>
         </div>
         <div class="hero-visual" aria-hidden="true">
           <div class="hero-orbit"></div>
           <svg class="truck-art" viewBox="0 0 600 330" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M37 249h525" stroke="#7FA4B7" stroke-width="2" stroke-linecap="round" opacity=".55"/>
-            <path d="m51 229 30-92c4-12 15-20 28-20h259v112H51Z" fill="#E9F4F7"/>
-            <path d="M359 129h-68v86h68v-86Z" fill="#B7DDE8"/>
-            <path d="m104 151 15-43h51l-9 43h-57Z" fill="#7DC5D9"/>
-            <path d="m180 108-10 43h48v-43h-38Z" fill="#7DC5D9"/>
-            <path d="m357 137 74 9c16 2 28 10 38 24l42 59H357V137Z" fill="#F6AA2D"/>
-            <path d="M430 154c12 2 21 9 29 20l22 30h-51v-50Z" fill="#FFE3A7"/>
-            <path d="M65 220h449v21H65v-21Z" fill="#AFC6D1"/>
-            <path d="M93 239a32 32 0 1 0 64 0 32 32 0 0 0-64 0Z" fill="#102A43"/>
-            <path d="M110 239a15 15 0 1 0 30 0 15 15 0 0 0-30 0Z" fill="#D9E8ED"/>
-            <path d="M416 239a32 32 0 1 0 64 0 32 32 0 0 0-64 0Z" fill="#102A43"/>
-            <path d="M433 239a15 15 0 1 0 30 0 15 15 0 0 0-30 0Z" fill="#D9E8ED"/>
-            <path d="M54 208h14" stroke="#F6AA2D" stroke-width="7" stroke-linecap="round"/>
-            <path d="M503 211h10" stroke="#FFF2CD" stroke-width="6" stroke-linecap="round"/>
-            <path d="M76 259h438" stroke="#83D2E8" stroke-width="2" stroke-dasharray="8 12" opacity=".55"/>
-            <path d="M176 170h140" stroke="#B7DDE8" stroke-width="2" opacity=".75"/>
-            <path d="M176 181h93" stroke="#B7DDE8" stroke-width="2" opacity=".55"/>
-            <path d="M390 103v-23m-12 12h24" stroke="#F6AA2D" stroke-width="3" stroke-linecap="round" opacity=".9"/>
-            <path d="m477 109 9-16m-18 7 18 9" stroke="#83D2E8" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+            <path d="M37 249h525" stroke="#D9D9D9" stroke-width="2" stroke-linecap="round" opacity=".55"/><path d="m51 229 30-92c4-12 15-20 28-20h259v112H51Z" fill="#E9F4F7"/><path d="M359 129h-68v86h68v-86Z" fill="#B7DDE8"/><path d="m357 137 74 9c16 2 28 10 38 24l42 59H357V137Z" fill="#177FBF"/><path d="M430 154c12 2 21 9 29 20l22 30h-51v-50Z" fill="#D9D9D9"/><path d="M65 220h449v21H65v-21Z" fill="#AFC6D1"/><path d="M93 239a32 32 0 1 0 64 0 32 32 0 0 0-64 0Z" fill="#0C3A5B"/><path d="M110 239a15 15 0 1 0 30 0 15 15 0 0 0-30 0Z" fill="#D9E8ED"/><path d="M416 239a32 32 0 1 0 64 0 32 32 0 0 0-64 0Z" fill="#0C3A5B"/><path d="M433 239a15 15 0 1 0 30 0 15 15 0 0 0-30 0Z" fill="#D9E8ED"/><path d="M76 259h438" stroke="#83D2E8" stroke-width="2" stroke-dasharray="8 12" opacity=".55"/>
           </svg>
           <div class="hero-stamp"><strong>TFW</strong>Fleet care<br>solutions</div>
         </div>
       </div>
     </section>
     <section class="service-section" id="services" aria-labelledby="services-title">
-      <div class="section-heading">
-        <span class="section-kicker">What we do</span>
-        <h2 id="services-title">The right finish for every vehicle.</h2>
-        <p>Keep your fleet clean, cared for, and looking its best with services tailored to hardworking vehicles.</p>
-      </div>
+      <div class="section-heading"><span class="section-kicker">What we do</span><h2 id="services-title">Complete care for work and specialty vehicles.</h2><p>From recurring fleet maintenance to detailed restoration, services are available onsite or at the shop.</p></div>
       <div class="service-cards">
-        <article class="service-card">
-          <span class="service-number">01 / CLEAN</span>
-          <div class="service-icon" aria-hidden="true">✦</div>
-          <h3>Fleet Washing</h3>
-          <p>Give trucks and trailers a clean, professional look with exterior washing built around your fleet's needs.</p>
-        </article>
-        <article class="service-card">
-          <span class="service-number">02 / DETAIL</span>
-          <div class="service-icon" aria-hidden="true">◈</div>
-          <h3>Vehicle Detailing</h3>
-          <p>Bring added attention to the details with care for vehicle interiors, exteriors, and the finish.</p>
-        </article>
-        <article class="service-card">
-          <span class="service-number">03 / RESTORE</span>
-          <div class="service-icon" aria-hidden="true">◇</div>
-          <h3>Metal Polishing</h3>
-          <p>Polish metal surfaces to refresh their shine and help your vehicles make a standout impression.</p>
-        </article>
+        <article class="service-card"><span class="service-number">01 / CLEAN</span><div class="service-icon" aria-hidden="true">✦</div><h3>Fleet Washing</h3><p>Exterior fleet washing, recurring service programs, and custom fleet programs for hardworking vehicles.</p></article>
+        <article class="service-card"><span class="service-number">02 / DETAIL</span><div class="service-icon" aria-hidden="true">◈</div><h3>Professional Detailing</h3><p>Interior and exterior detailing, engine-bay cleaning, oxidation correction, wax, sealant, and paint protection.</p></article>
+        <article class="service-card"><span class="service-number">03 / RESTORE</span><div class="service-icon" aria-hidden="true">◇</div><h3>Metal Polishing</h3><p>Aluminum and stainless-steel polishing to restore shine and deliver a standout professional finish.</p></article>
+      </div>
+    </section>
+    <section class="pricing-section" id="pricing" aria-labelledby="pricing-title">
+      <div class="pricing-inner"><div class="section-heading"><span class="section-kicker">Starting fleet packages</span><h2 id="pricing-title">Clear options for every level of care.</h2><p>Final pricing depends on vehicle size, condition, travel, and service scope. Call for a custom fleet program.</p></div>
+        <div class="pricing-grid">
+          <article class="price-card"><h3>Essential Fleet Wash</h3><strong>From $125/unit</strong><p>Exterior washing for a clean, professional fleet appearance.</p></article>
+          <article class="price-card"><h3>Detail Package</h3><strong>From $225/unit</strong><p>Interior and exterior care with attention to the full vehicle finish.</p></article>
+          <article class="price-card"><h3>Premium Fleet Care</h3><strong>From $325/unit</strong><p>Wash, detail, and metal-care options for a complete professional presentation.</p></article>
+          <article class="price-card"><h3>Custom Fleet Program</h3><strong>Custom pricing</strong><p>Recurring schedules and tailored service plans for commercial fleets.</p></article>
+        </div>
       </div>
     </section>
     <section class="about-section" aria-labelledby="about-title">
-      <div class="about-panel" aria-hidden="true"><strong>Made for fleets that keep moving.</strong></div>
-      <div class="about-copy">
-        <span class="section-kicker">More than a wash</span>
-        <h2 id="about-title">Your fleet works hard. Help it look the part.</h2>
-        <p>Tommy's Fleet Washing brings washing, detailing, and metal polishing together in one place. Choose the service that fits your vehicles and keep your fleet looking ready for what's next.</p>
-      </div>
+      <div class="about-panel" aria-hidden="true"><strong>Made for vehicles that keep moving.</strong></div>
+      <div class="about-copy"><span class="section-kicker">Tommy Brokus, Owner / Operator</span><h2 id="about-title">One trusted partner for wash, detail, and polish.</h2><p>Tommy's Fleet Washing, Detailing &amp; Metal Polishing Solutions serves commercial fleets and individual vehicles across Iowa, Illinois, and Wisconsin.</p><p>Available by mobile onsite service or at the shop, with custom and recurring service options for fleets.</p></div>
     </section>
     <section class="contact-section" id="contact" aria-labelledby="contact-title">
       <div class="contact-card">
-        <div class="contact-intro">
-          <span class="section-kicker">Get in touch</span>
-          <h2 id="contact-title">Let's talk about your fleet.</h2>
-          <p>Call Tommy to discuss washing, detailing, or metal polishing for your vehicles.</p>
-        </div>
-        <div class="contact-detail">
-          <h3>Call Tommy</h3>
-          <a href="tel:+15632359136">563-235-9136</a>
-          <p>Tommy Brokus, Owner</p>
-        </div>
-        <div class="contact-detail">
-          <h3>Based in</h3>
-          <p>Dubuque, Iowa 52001</p>
-        </div>
-        <div class="contact-detail">
-          <h3>Service area</h3>
-          <p>Iowa · Illinois · Wisconsin</p>
-        </div>
-        <div class="contact-detail">
-          <h3>Hours</h3>
-          <p>8:00 AM–5:00 PM</p>
-        </div>
+        <div class="contact-intro"><span class="section-kicker">Get in touch</span><h2 id="contact-title">Let's talk about your vehicles.</h2><p>Call or request a quote for fleet washing, detailing, or metal polishing.</p></div>
+        <div class="contact-detail"><h3>Call Tommy</h3><a href="tel:+15632359136">563-235-9136</a><p>Tommy Brokus, Owner</p></div>
+        <div class="contact-detail"><h3>Based in</h3><p>Dubuque, Iowa 52001</p></div>
+        <div class="contact-detail"><h3>Service area</h3><p>Iowa · Illinois · Wisconsin</p></div>
+        <div class="contact-detail"><h3>Service model</h3><p>Mobile onsite<br>Shop-based</p></div>
       </div>
     </section>
     <section class="quote-section" id="quote" aria-labelledby="quote-title">
       <div class="quote-card">
-        <div class="quote-intro">
-          <span class="section-kicker">Request a quote</span>
-          <h2 id="quote-title">Tell Tommy about your fleet.</h2>
-          <p>Share a few details and your email app will open with a ready-to-send quote request addressed to Tommy.</p>
-          <a href="mailto:tommybrokus052184@gmail.com">tommybrokus052184@gmail.com</a>
-        </div>
+        <div class="quote-intro"><span class="section-kicker">Request a quote</span><h2 id="quote-title">Tell Tommy what you need.</h2><p>Your email app will open with a ready-to-send quote request.</p><a href="mailto:tommybrokus052184@gmail.com">tommybrokus052184@gmail.com</a></div>
         <form class="quote-form" id="quoteForm">
-          <label>
-            Your name
-            <input type="text" name="name" autocomplete="name" required>
-          </label>
-          <label>
-            Phone number
-            <input type="tel" name="phone" autocomplete="tel" required>
-          </label>
-          <label>
-            Email address
-            <input type="email" name="email" autocomplete="email" required>
-          </label>
-          <label>
-            Service needed
-            <select name="service" required>
-              <option value="">Choose a service</option>
-              <option>Fleet washing</option>
-              <option>Vehicle detailing</option>
-              <option>Metal polishing</option>
-              <option>Multiple services</option>
-            </select>
-          </label>
-          <label class="full-width">
-            Fleet and location details
-            <textarea name="details" placeholder="Number and type of vehicles, preferred location, and timing" required></textarea>
-          </label>
-          <button class="full-width" type="submit">Send quote request</button>
-          <p class="quote-status full-width" id="quoteStatus" role="status" aria-live="polite"></p>
+          <label>Your name<input type="text" name="name" autocomplete="name" required></label>
+          <label>Phone number<input type="tel" name="phone" autocomplete="tel" required></label>
+          <label>Email address<input type="email" name="email" autocomplete="email" required></label>
+          <label>Service needed<select name="service" required><option value="">Choose a service</option><option>Fleet washing</option><option>Interior / exterior detailing</option><option>Metal polishing</option><option>Paint protection / wax / sealant</option><option>Recurring fleet program</option><option>Multiple services</option></select></label>
+          <label class="full-width">Vehicle and location details<textarea name="details" placeholder="Number and type of vehicles, mobile or shop service, location, and timing" required></textarea></label>
+          <button class="full-width" type="submit">Send quote request</button><p class="quote-status full-width" id="quoteStatus" role="status" aria-live="polite"></p>
         </form>
       </div>
     </section>
   </main>
-  <footer>
-    <strong>Tommy's Fleet Washing</strong>
-    <span>Serving Iowa, Illinois &amp; Wisconsin · <a href="mailto:tommybrokus052184@gmail.com">Email Tommy</a> · <a href="tel:+15632359136">563-235-9136</a></span>
-  </footer>
+  <footer><strong>Tommy's Fleet Washing, Detailing &amp; Metal Polishing Solutions</strong><span>Serving Iowa, Illinois &amp; Wisconsin · <a href="mailto:tommybrokus052184@gmail.com">Email Tommy</a> · <a href="tel:+15632359136">563-235-9136</a></span></footer>
   <script>
     document.querySelector("#quoteForm").addEventListener("submit", event => {
-      event.preventDefault();
-      const form = event.currentTarget;
-      const data = new FormData(form);
-      const subject = `Quote request: ${data.get("service")}`;
-      const body = [
-        "Hello Tommy,",
-        "",
-        "I would like to request a quote.",
-        "",
-        `Name: ${data.get("name")}`,
-        `Phone: ${data.get("phone")}`,
-        `Email: ${data.get("email")}`,
-        `Service: ${data.get("service")}`,
-        "",
-        "Fleet and location details:",
-        data.get("details")
-      ].join("\n");
-      document.querySelector("#quoteStatus").textContent = "Opening your email app...";
-      window.location.href = `mailto:tommybrokus052184@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      event.preventEvent();
     });
   </script>
 </body>
