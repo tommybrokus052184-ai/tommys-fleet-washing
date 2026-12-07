@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Prepare a preliminary multi-vehicle service estimate for Tommy's Fleet Washing.">
+  <meta name="theme-color" content="#0C3A5B">
+  <title>Vehicle Service Builder | Tommy's Fleet Washing</title>
+  <link rel="stylesheet" href="css/service-builder.css">
+  <script defer src="js/pricing-data.js"></script>
+  <script defer src="js/service-builder.js"></script>
+</head>
+<body>
+  <header class="builder-header"><a class="brand" href="index.html"><span class="header-mark" aria-hidden="true">TF</span><span><strong>Tommy's Fleet Washing</strong><small>Detailing &amp; Metal Polishing Solutions</small></span></a><a class="back-link" href="index.html">Back to website</a></header>
+  <main class="builder-main">
+    <section class="intro"><span class="eyebrow">Proposed v1 pricing</span><h1>Vehicle service builder</h1><p>Build a preliminary estimate for one vehicle or an entire fleet. Add a separate unit number and optional VIN for every vehicle.</p><div class="intro-actions"><a href="tel:+15632359136">Call 563-235-9136</a><span>Dubuque, Iowa · Iowa, Illinois &amp; Wisconsin</span></div></section>
+    <section class="tier-section" aria-labelledby="tiers-title"><div class="section-title"><div><span class="section-kicker">Service packages</span><h2 id="tiers-title">Starting package prices</h2></div><p>Proposed v1 retail starting prices. Confirm final scope and price before booking.</p></div><div class="tier-grid" id="serviceTiers"></div></section>
+    <form id="builderForm" novalidate>
+      <div class="section-title"><div><span class="section-kicker">Estimate builder</span><h2>Vehicles and services</h2></div><button class="button secondary" id="addVehicle" type="button">+ Add vehicle</button></div>
+      <div id="vehicleList"></div>
+      <section class="estimate-settings" aria-labelledby="settings-title"><h3 id="settings-title">Fleet and estimate settings</h3><div class="settings-grid">
+        <label>Fleet-volume discount<select id="fleetDiscount" name="fleetDiscount"><option value="0">No fleet discount</option></select></label>
+        <label>Recurring service<select id="recurringDiscount" name="recurringDiscount"><option value="none">Choose frequency</option></select></label>
+        <label>Travel / service-zone fee ($)<input name="travelFee" type="number" min="0" max="150" step="1" value="0"><small>Proposed range: $0–$150.</small></label>
+        <label>Sales tax (%)<input name="taxPercent" type="number" min="0" max="100" step="0.01" value="0"><small>Editable; confirm the applicable rate.</small></label>
+        <label class="onsite-control"><input name="onsite" type="checkbox"><span>Mobile onsite service</span></label>
+        <label>Onsite service fee ($)<input name="onsiteFee" type="number" min="0" step="1" value="0"><small>Enter only if applicable.</small></label>
+      </div></section>
+      <aside class="pricing-notice" id="builderNotice" role="note"></aside>
+      <button class="button primary calculate-button" type="submit">Calculate preliminary estimate</button>
+      <p id="builderStatus" class="status-message" role="status" aria-live="polite"></p>
+    </form>
+    <section id="estimateResult" class="estimate-result" aria-labelledby="estimate-title" hidden>
+      <div class="estimate-heading"><div><span class="section-kicker">Customer estimate</span><h2 id="estimate-title">Preliminary service estimate</h2></div><button class="button secondary" id="printEstimate" type="button" hidden>Print estimate</button></div>
+      <ul id="estimateLines" class="estimate-lines"></ul>
+      <dl class="totals"><div><dt>Combined fleet / recurring discount</dt><dd id="estimateDiscount">0%</dd></div><div><dt>Travel / service-zone fee</dt><dd id="estimateTravel">$0</dd></div><div><dt>Mobile onsite fee</dt><dd id="estimateOnsite">$0</dd></div><div><dt>Tax rate</dt><dd id="estimateTax">0%</dd></div><div class="grand-total"><dt>Preliminary estimate total</dt><dd id="estimateTotal"></dd></div></dl>
+      <p class="estimate-footnote">This is a preliminary estimate, not a binding quote. It is not a VIN decode or vehicle-history check. Taxes, fees, condition, access, and final scope must be confirmed.</p>
+    </section>
+  </main>
+  <footer><strong>Tommy's Fleet Washing, Detailing &amp; Metal Polishing Solutions</strong><span>563-235-9136 · Dubuque, Iowa 52001</span></footer>
+</body>
+</html>
