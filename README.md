@@ -1,25 +1,23 @@
-# Tommy's Fleet Washing
+# Tommy's Fleet Washing — v1 website
 
-A mobile-friendly business website for **Tommy's Fleet Washing, Detailing & Metal Polishing Solutions**, serving customers in Iowa, Illinois, and Wisconsin.
+A mobile-friendly public website for **Tommy's Fleet Washing, Detailing & Metal Polishing Solutions**, serving Iowa, Illinois, and Wisconsin from Dubuque, Iowa. The site includes service information, proposed v1 starting prices, a browser-side preliminary estimate calculator, and a quote request form.
 
-The site introduces the services, provides contact information, and lets prospective customers prepare a quote request in their email app.
+## Website files
 
-## Website
+- `index.html` — root redirect to the public site.
+- `app/index.html` — public website.
+- `app/css/styles.css` — site styles.
+- `app/js/business-config.js` — central business identity/contact settings.
+- `app/js/pricing-calculator.js` — proposed v1 price list and client-side estimate calculator.
+- `app/schedule.html` — separate, unlinked internal browser-only demo. It is not password-protected and stores records only in the current browser. Do not use it for real or sensitive customer data.
 
-- **Business website:** `app/index.html`
-- **Main sections:** services, business information, contact details, and quote request form
-- **Quote requests:** the form opens the visitor's default email app with the submitted details addressed to the business. It does not submit data to a server.
-- **Schedule demo:** `app/schedule.html` is a separate, unlinked demo. It is not password-protected and stores records only in the current browser. Do not use it for sensitive or shared customer data.
+Prices are proposed v1 starting estimates, not externally verified market rates or guaranteed quotes. Final cost may vary with vehicle condition and size, contamination, oxidation and restoration work, travel, access, equipment, and environmental requirements. Update the pricing file whenever approved prices change.
 
-## Services represented
-
-- Fleet washing
-- Vehicle detailing
-- Metal polishing
+Quote requests open the visitor's default email app; they are not sent to or stored by a website server.
 
 ## Development and tests
 
-This is a static website. The repository includes a Playwright browser verification test.
+This is a static website. The repository includes Playwright browser verification tests.
 
 ```bash
 npm ci
@@ -27,18 +25,12 @@ npx playwright install --with-deps chromium
 npm test
 ```
 
-The **Browser QA** GitHub Actions workflow runs the test on pushes and pull requests.
+The **Browser QA** GitHub Actions workflow runs tests on pushes and pull requests.
 
 ## Deployment
 
-The site is deployed to GitHub Pages from `app/` when changes are pushed to `main`.
+See [DEPLOYMENT.md](DEPLOYMENT.md) for the GitHub Pages setup and verification guide. The current repository layout uses the root redirect and publishes the `main` branch root.
 
-## Repository layout
+## Project package
 
-- `app/` — public website and schedule demo
-- `qa/` — browser verification tests
-- `.github/workflows/` — automated quality checks
-
-## Contact
-
-For service inquiries, use the contact details on the live website or the quote request form.
+See [MANIFEST.md](MANIFEST.md) for the ZIP/archive contents and folder structure. Review [SECURITY.md](SECURITY.md) before adding integrations or data.
